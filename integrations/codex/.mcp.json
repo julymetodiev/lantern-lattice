@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "latt": {
+      "type": "stdio",
+      "command": "latt",
+      "args": ["mcp"]
+    }
+  }
+}

@@ -74,7 +74,7 @@ latt-view = { path = "crates/latt-view" }
 latt-view-wire = { path = "crates/latt-view-wire" }
 
 # MCP
-rmcp = { version = "3.9", features = ["server", "macros", "transport-io"] }
+rmcp = { version = "3.11", features = ["server", "macros", "transport-io"] }
 schemars = "1.2.3"
 
 # Error handling
@@ -93,15 +93,15 @@ dashmap = "6.2.1"
 flatbuffers = "25.12.19"
 self_cell = "1.3.0"
 tokio = { version = "1.54.1", features = ["full"] }
-arc-swap = "1.9.3"
+arc-swap = "1.9.5"
 
 # Graph
 
 # Regex
-regex = "1.13.1"
+regex = "1.13.2"
 
 # Parsing
-tree-sitter = "0.27.1"
+tree-sitter = "0.27.2"
 tree-sitter-rust = "0.24.2"
 tree-sitter-typescript = "0.23.2"
 tree-sitter-javascript = "0.25.0"
@@ -111,7 +111,7 @@ tree-sitter-c = "0.24.2"
 tree-sitter-cpp = "0.23.4"
 
 # CLI
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.9", features = ["derive"] }
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 
@@ -120,7 +120,7 @@ chrono = { version = "0.4.45", features = ["serde"] }
 hex = "0.4.3"
 ignore = "0.4.34"
 tempfile = "3.27.0"
-notify = { version = "8.2.1", default-features = false, features = ["macos_fsevent"] }
+notify = { version = "8.2.2", default-features = false, features = ["macos_fsevent"] }
 
 # Testing
 assert_cmd = "2.2.2"

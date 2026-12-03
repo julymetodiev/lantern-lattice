@@ -1,5 +1,5 @@
 {
-  "description": "Lantern Lattice: refuses the first search or read of a project in a session once, the first edit with Edit or Write once, and the first read through the shell once, with what to use instead, and refuses a read through the shell every time once the session has used Lantern Lattice. A latt too old for this, or none, must not stop the agent: exit code 2 would refuse every call.",
+  "description": "Lantern Lattice: refuses the first search or read of a project in a session once, the first edit with Edit or Write once, and the first read through the shell once, with what to use instead, and refuses a read through the shell every time once the session has used Lantern Lattice. What git ignores is never refused. A latt too old for this, or none, must not stop the agent: exit code 2 would refuse every call.",
   "hooks": {
     "PreToolUse": [
       {

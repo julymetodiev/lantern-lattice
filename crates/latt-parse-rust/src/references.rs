@@ -33,7 +33,7 @@ fn extract_from_node(
     let bound_here;
     match node.kind() {
         "call_expression" => {
-            if let Some(reference) = extract_call(node, source, container) {
+            if let Some(reference) = extract_call(node, source, container, bound) {
                 references.push(reference);
             }
         }
@@ -90,7 +90,12 @@ fn extract_from_node(
     }
 }
 
-fn extract_call(node: &Node, source: &[u8], container: Option<&str>) -> Option<ExtractedReference> {
+fn extract_call(
+    node: &Node,
+    source: &[u8],
+    container: Option<&str>,
+    bound: &HashSet<String>,
+) -> Option<ExtractedReference> {
     let mut func = node.child_by_field_name("function")?;
     // `name::<T>()` is a call of `name`.
     if func.kind() == "generic_function" {
@@ -116,6 +121,10 @@ fn extract_call(node: &Node, source: &[u8], container: Option<&str>) -> Option<E
     };
 
     let name = name_node.utf8_text(source).ok()?.to_string();
+    // A local variable or closure of this name is not the free function of the same name.
+    if matches!(form, CallForm::Plain) && bound.contains(&name) {
+        return None;
+    }
     let qualifier = qualifier.and_then(|q| q.utf8_text(source).ok());
     Some(call_reference(
         ReferenceKind::Call,

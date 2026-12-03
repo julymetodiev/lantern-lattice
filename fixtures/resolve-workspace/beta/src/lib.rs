@@ -200,6 +200,13 @@ pub fn shadowed(helper: fn() -> u32) -> Option<u32> {
     std::iter::once_with(helper).next()
 }
 
+
+/// A closure named like a function is not that function.
+pub fn calls_closure() -> u32 {
+    let helper = || 1u32;
+    helper()
+}
+
 /// A project function named like the one in `std` is not it.
 pub fn std_path_as_value(mut values: Vec<u32>) -> Vec<u32> {
     values.iter_mut().map(std::mem::take).collect()

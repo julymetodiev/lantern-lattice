@@ -8,8 +8,8 @@ Connects Claude Code to [Lantern Lattice](../../README.md), the call graph of a 
   what to use instead, unless the session has used Lantern Lattice already. So are the first `Edit` or
   `Write` of its files and the first command that reads them through `Bash`. Repeating the call goes
   through. Once the session has used Lantern Lattice, a read through `Bash` is refused every time; pipe
-  filters, builds and tests are not. Images, PDFs and files outside the repository are left alone. It
-  reads no graph and takes about 15 ms; a `latt` too old for it changes nothing.
+  filters, builds and tests are not. Images, PDFs, files git ignores and files outside the repository
+  are left alone. It reads no graph and takes about 15 ms; a `latt` too old for it changes nothing.
 
 ## Install
 

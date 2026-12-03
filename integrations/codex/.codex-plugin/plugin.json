@@ -1,0 +1,34 @@
+{
+  "name": "latt",
+  "version": "0.6.2",
+  "description": "The call graph of your project for Codex: who calls a function and what it calls, from the language's own compiler, with edits by symbol.",
+  "author": {
+    "name": "Julius ML",
+    "url": "https://github.com/julymetodiev"
+  },
+  "homepage": "https://lanternlattice.com/",
+  "repository": "https://github.com/julymetodiev/lantern-lattice",
+  "license": "MIT",
+  "keywords": ["mcp", "call-graph", "rust", "go", "python", "typescript", "code-intelligence"],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Lantern Lattice",
+    "shortDescription": "The call graph from your compiler, for Codex",
+    "longDescription": "Who calls a function, what it calls, who uses a type or a field, and edits by symbol, answered from the language's own compiler or type checker. Comes with a skill that says when to use it instead of searching text through the shell or editing with apply_patch, and a hook that refuses the first such call once.",
+    "developerName": "Julius ML",
+    "category": "Engineering",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://lanternlattice.com/",
+    "defaultPrompt": [
+      "Who calls process_data, and what does it call?",
+      "What do my uncommitted changes touch?",
+      "Replace a function by symbol"
+    ],
+    "brandColor": "#0F172A",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "screenshots": []
+  }
+}

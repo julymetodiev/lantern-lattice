@@ -66,6 +66,7 @@ def change(path, pattern, replacement, count=1):
 
 change("Cargo.toml", r'(\[workspace\.package\]\nversion = )"[^"]+"', rf'\1"{version}"')
 change("integrations/claude-code/.claude-plugin/plugin.json", r'^(  "version": )"[^"]+"', rf'\1"{version}"')
+change("integrations/codex/.codex-plugin/plugin.json", r'^(  "version": )"[^"]+"', rf'\1"{version}"')
 today = datetime.date.today().isoformat()
 change("CHANGELOG.md", r"^## \[Unreleased\]\n", f"## [Unreleased]\n\n## [{version}] - {today}\n")
 PY
@@ -74,7 +75,7 @@ scripts/check-version.sh "$version" >/dev/null
 
 scripts/check.sh
 
-git add Cargo.toml Cargo.lock CHANGELOG.md integrations/claude-code/.claude-plugin/plugin.json
+git add Cargo.toml Cargo.lock CHANGELOG.md integrations/claude-code/.claude-plugin/plugin.json integrations/codex/.codex-plugin/plugin.json
 git commit --quiet -m "Release $tag"
 git tag -a "$tag" -m "Lantern Lattice $version"
 echo "Made $tag"

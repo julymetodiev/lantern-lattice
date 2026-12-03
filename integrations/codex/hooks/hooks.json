@@ -1,0 +1,16 @@
+{
+  "description": "Lantern Lattice: refuses the first read of a project through the shell and the first edit with apply_patch once, with what to use instead, unless the session has used Lantern Lattice already. What git ignores is never refused. A latt too old for this, or none, must not stop the agent: the command ends with || true.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch|mcp__latt__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "latt hook --state \"${PLUGIN_DATA}\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}

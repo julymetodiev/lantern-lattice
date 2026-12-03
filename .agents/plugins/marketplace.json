@@ -1,0 +1,20 @@
+{
+  "name": "latt",
+  "interface": {
+    "displayName": "Lantern Lattice"
+  },
+  "plugins": [
+    {
+      "name": "latt",
+      "source": {
+        "source": "local",
+        "path": "./integrations/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Engineering"
+    }
+  ]
+}

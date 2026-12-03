@@ -7,10 +7,12 @@ cd "$(dirname "$0")/.."
 workspace=$(awk '/^\[workspace.package\]/{on=1;next} /^\[/{on=0} on&&/^version/{gsub(/"/,"",$3);print $3}' Cargo.toml)
 locked=$(awk '/^name = "lantern-lattice"$/{getline; gsub(/"/,"",$3); print $3}' Cargo.lock)
 plugin=$(sed -n 's/^ *"version": "\(.*\)",$/\1/p' integrations/claude-code/.claude-plugin/plugin.json)
+codex_plugin=$(sed -n 's/^ *"version": "\(.*\)",$/\1/p' integrations/codex/.codex-plugin/plugin.json)
 
 [ -n "$workspace" ] || { echo "no version in Cargo.toml" >&2; exit 1; }
 [ "$locked" = "$workspace" ] || { echo "Cargo.lock has $locked, Cargo.toml has $workspace" >&2; exit 1; }
 [ "$plugin" = "$workspace" ] || { echo "plugin.json has $plugin, Cargo.toml has $workspace" >&2; exit 1; }
+[ "$codex_plugin" = "$workspace" ] || { echo "the Codex plugin.json has $codex_plugin, Cargo.toml has $workspace" >&2; exit 1; }
 
 if [ $# -gt 0 ]; then
   [ "$1" = "$workspace" ] || { echo "the tag says $1, Cargo.toml has $workspace" >&2; exit 1; }

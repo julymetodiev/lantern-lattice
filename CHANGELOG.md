@@ -6,6 +6,27 @@ All notable changes to Mimir are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **A plugin for Codex**, in `integrations/codex`: the MCP server, the `latt-code` skill, and a hook that
+  refuses the first read of a project through the shell and the first edit with `apply_patch` once, as
+  the Claude Code plugin does. Install it with `codex plugin marketplace add
+  julymetodiev/lantern-lattice` and `codex plugin add latt@latt`.
+
+### Fixed
+
+- **A call of a local closure or variable no longer lands on the free function of the same name** when only
+  syntax rules apply: `text()` in a function that binds `let text = |…|` was linked to the one free `text` in
+  the project, until a semantic source covered the file. The parser now leaves such a call out, as it does for
+  a function named as a value.
+- **The Claude Code plugin no longer refuses reading a file git ignores**, through the shell or with `Read`,
+  `Grep` or `Glob`: Lantern Lattice's `grep` and `files` skip such a file, so once a session had used them,
+  a search of one through the shell was refused every time with nothing to use instead. The hook asks git,
+  and only when a call would be refused.
+- The first refusal of a read through the shell says, as the later ones do, to use the Read tool for a file
+  Lantern Lattice does not show.
+- A read through the shell with `jq`, `cut`, `nl`, `more` or `tac` is refused as one with `cat` is.
+
 ## [0.6.2] - 2026-11-05
 
 ### Changed

@@ -118,6 +118,28 @@ Or only the server, without the skill:
 claude mcp add --scope user latt -- latt mcp
 ```
 
+### Codex
+
+The plugin brings the server, a skill that tells the model when to use it instead of searching text
+through the shell or editing with `apply_patch`, and a hook that refuses the first such call once:
+
+```bash
+codex plugin marketplace add julymetodiev/lantern-lattice
+codex plugin add latt@latt
+```
+
+Codex asks you to trust the hook once, as it does every plugin's: open `/hooks` in the CLI, or
+Settings > Hooks in the desktop app. Until then the hook is skipped, and the server and the skill work
+all the same.
+
+Or only the server, without the skill and the hook, in `.codex/config.toml`:
+
+```toml
+[mcp_servers.latt]
+command = "latt"
+args = ["mcp"]
+```
+
 ### Other agents
 
 There is no plugin for these yet: add the server to the file shown. Claude Code is the one agent
@@ -132,14 +154,6 @@ If one does not work, please [open an issue](https://github.com/julymetodiev/lan
 
 ```json
 { "mcpServers": { "latt": { "command": "latt", "args": ["mcp"] } } }
-```
-
-Codex, in `.codex/config.toml`:
-
-```toml
-[mcp_servers.latt]
-command = "latt"
-args = ["mcp"]
 ```
 
 VS Code, in `.vscode/mcp.json`:

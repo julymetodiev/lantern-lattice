@@ -2,9 +2,11 @@
 """Architecture rule 10: every direct dependency is on its latest stable version.
 
 Compares what the manifests declare with crates.io. `cargo outdated` compares the lock file, and
-can miss a dependency a major version behind.
+can miss a dependency a major version behind. Every registry is asked at once; crates come from the
+sparse index cargo reads, as crates.io asks of tools (its API allows one request a second).
 """
 import json, pathlib, re, sys, tomllib, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 
 def declared():
@@ -24,10 +26,31 @@ def declared():
     return found
 
 
-def latest(name):
-    request = urllib.request.Request(f"https://crates.io/api/v1/crates/{name}", headers={"User-Agent": "latt-check-deps"})
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "latt-check-deps"})
     with urllib.request.urlopen(request, timeout=20) as response:
-        return json.load(response)["crate"]["max_stable_version"]
+        return response.read()
+
+
+def index_path(name):
+    """Where the sparse index keeps a crate: by the length of its name and its first letters."""
+    name = name.lower()
+    if len(name) <= 2:
+        return f"{len(name)}/{name}"
+    if len(name) == 3:
+        return f"3/{name[0]}/{name}"
+    return f"{name[:2]}/{name[2:4]}/{name}"
+
+
+def newest_stable(index):
+    """The highest release of an index file that is not yanked and not a prerelease."""
+    releases = []
+    for line in index.decode().splitlines():
+        entry = json.loads(line)
+        version = entry["vers"].split("+")[0]
+        if not entry["yanked"] and "-" not in version:
+            releases.append(tuple(int(part) for part in version.split(".")))
+    return ".".join(map(str, max(releases)))
 
 
 def behind(version, newest):
@@ -36,35 +59,35 @@ def behind(version, newest):
     return parts != newest.split("+")[0].split(".")[: len(parts)]
 
 
-stale = [(name, version, latest(name)) for name, version in sorted(declared().items())]
-stale = [entry for entry in stale if behind(entry[1], entry[2])]
+def tested(path, constant):
+    return re.search(rf'{constant}: &str = "(.+?)"', pathlib.Path(path).read_text()).group(1)
 
-# `tsrs` and `pyrefly` run as programs, and the version each was measured with is in the code.
-tested = re.search(r'TESTED_VERSION: &str = "(.+?)"', pathlib.Path("crates/latt-resolve-lsp/src/tsrs.rs").read_text()).group(1)
-with urllib.request.urlopen("https://registry.npmjs.org/tsrs/latest", timeout=20) as response:
-    newest_tsrs = json.load(response)["version"].split("-")[0]
-if tested != newest_tsrs:
-    stale.append(("tsrs", tested, newest_tsrs))
-tested = re.search(r'TESTED_VERSION: &str = "(.+?)"', pathlib.Path("crates/latt-resolve-lsp/src/pyrefly.rs").read_text()).group(1)
-with urllib.request.urlopen("https://pypi.org/pypi/pyrefly/json", timeout=20) as response:
-    newest_pyrefly = json.load(response)["info"]["version"]
-if tested != newest_pyrefly:
-    stale.append(("pyrefly", tested, newest_pyrefly))
-# So do `scip-go` and `gopls`, whose newest version is what the Go proxy says.
-tools = pathlib.Path("crates/latt-resolve-go/src/tools.rs").read_text()
-for name, module in (("scip-go", "github.com/scip-code/scip-go"), ("gopls", "golang.org/x/tools/gopls")):
-    tested = re.search(rf'{name.upper().replace("-", "_")}_TESTED: &str = "(.+?)"', tools).group(1)
-    with urllib.request.urlopen(f"https://proxy.golang.org/{module}/@latest", timeout=20) as response:
-        newest = json.load(response)["Version"].lstrip("v")
-    if tested != newest:
-        stale.append((name, tested, newest))
-# So does `clangd-indexer`, whose newest version is what clangd's releases say.
-tools = pathlib.Path("crates/latt-resolve-clang/src/tools.rs").read_text()
-tested = re.search(r'CLANGD_INDEXER_TESTED: &str = "(.+?)"', tools).group(1)
-with urllib.request.urlopen("https://api.github.com/repos/clangd/clangd/releases/latest", timeout=20) as response:
-    newest = json.load(response)["tag_name"]
-if tested != newest:
-    stale.append(("clangd-indexer", tested, newest))
+
+# The programs Lantern Lattice runs, with the version each was measured with, which is in the code,
+# and where the newest is said.
+GO_TOOLS = "crates/latt-resolve-go/src/tools.rs"
+TOOLS = [
+    ("tsrs", tested("crates/latt-resolve-lsp/src/tsrs.rs", "TESTED_VERSION"),
+     "https://registry.npmjs.org/tsrs/latest", lambda answer: answer["version"]),
+    ("pyrefly", tested("crates/latt-resolve-lsp/src/pyrefly.rs", "TESTED_VERSION"),
+     "https://pypi.org/pypi/pyrefly/json", lambda answer: answer["info"]["version"]),
+    ("scip-go", tested(GO_TOOLS, "SCIP_GO_TESTED"),
+     "https://proxy.golang.org/github.com/scip-code/scip-go/@latest", lambda answer: answer["Version"].lstrip("v")),
+    ("gopls", tested(GO_TOOLS, "GOPLS_TESTED"),
+     "https://proxy.golang.org/golang.org/x/tools/gopls/@latest", lambda answer: answer["Version"].lstrip("v")),
+    ("clangd-indexer", tested("crates/latt-resolve-clang/src/tools.rs", "CLANGD_INDEXER_TESTED"),
+     "https://api.github.com/repos/clangd/clangd/releases/latest", lambda answer: answer["tag_name"]),
+]
+
+crates = sorted(declared().items())
+with ThreadPoolExecutor(max_workers=16) as pool:
+    crate_answers = pool.map(lambda entry: fetch(f"https://index.crates.io/{index_path(entry[0])}"), crates)
+    tool_answers = pool.map(lambda tool: json.loads(fetch(tool[2])), TOOLS)
+    stale = [(name, version, newest_stable(index)) for (name, version), index in zip(crates, crate_answers)]
+    stale = [entry for entry in stale if behind(entry[1], entry[2])]
+    for (name, version, _, newest), answer in zip(TOOLS, tool_answers):
+        if version != newest(answer):
+            stale.append((name, version, newest(answer)))
 for name, version, newest in stale:
     print(f"error: {name} is at {version}, the latest is {newest}")
 if not stale:

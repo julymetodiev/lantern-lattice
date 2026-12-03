@@ -1,17 +1,20 @@
-//! What Lantern Lattice answers to a coding agent's hook, in the form Claude Code reads.
+//! What Lantern Lattice answers to a coding agent's hook, in the form Claude Code and Codex read.
 //!
 //! The first search or read of a project in a session is refused once, with what to use instead,
 //! unless the session has used Lantern Lattice already. The same call then goes through, so an agent is never
-//! stuck. The first edit of a project's file with Edit or Write is refused once too, and so is the
+//! stuck. The first edit of a project's file with Edit, Write or apply_patch is refused once too, and so is the
 //! first command that reads the project's files through the shell. Once the session has used Lantern
-//! Lattice, which shows that its tools work, such a command is refused every time: the Read tool stays
-//! for what they do not show. It reads no graph and starts no daemon: an agent waits for it before
+//! Lattice, which shows that its tools work, such a command is refused every time: the agent's own
+//! file tool stays for what they do not show. What git ignores is never refused, as its tools do not show it, and
+//! git is asked which that is. It reads no graph and starts no daemon: an agent waits for it before
 //! every such tool.
 
+mod ignored;
 mod shell;
 
+use ignored::all_ignored;
 use serde_json::{Value, json};
-use shell::reads_project;
+use shell::project_reads;
 use std::fs::{self, OpenOptions};
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
@@ -37,13 +40,15 @@ same call and it goes through.";
 
 const SHELL_REFUSAL: &str = "This reads the project's files through the shell. Use Lantern Lattice's tools: \
 grep to search, files to find files, read_file or read to read, replace_text or edit_symbols to \
-change. Pipe filters, builds and tests are not refused. For a file Lantern Lattice does not show, use the \
-Read tool.";
+change. Pipe filters, builds and tests are not refused. For a file Lantern Lattice does not show, use \
+your agent's usual tool to read it.";
 
 const FIRST_SHELL_REFUSAL: &str = "This reads the project's files through the shell. This project has \
 Lantern Lattice: use its tools, grep to search, files to find files, read_file or read to read, \
-replace_text or edit_symbols to change. Pipe filters, builds and tests are not refused. This is said \
-once a session: if you have no such tools, repeat the same command and it goes through.";
+replace_text or edit_symbols to change. Pipe filters, builds and tests are not refused. For a file \
+Lantern Lattice does not show, use your agent's usual tool to read it. This is said once a session: if \
+you have no such \
+tools, repeat the same command and it goes through.";
 
 /// What can go wrong remembering a session.
 #[derive(Error, Debug)]
@@ -54,6 +59,14 @@ pub enum HookError {
         #[source]
         source: std::io::Error,
     },
+    #[error("Cannot ask git what it ignores in {project}: {source}")]
+    GitUnavailable {
+        project: PathBuf,
+        #[source]
+        source: std::io::Error,
+    },
+    #[error("git could not say what it ignores in {project}: {message}")]
+    GitFailed { project: PathBuf, message: String },
 }
 
 /// The answer to one event, if there is any to give. An event it cannot read gets none: a hook must
@@ -85,11 +98,14 @@ pub fn answer(event: &str, state: &Path) -> Result<Option<String>, HookError> {
         return Ok(None);
     }
     Ok(match tool {
-        "Read" | "Grep" | "Glob"
-            if is_of_a_project(input("file_path").or_else(|| input("path")), cwd)
-                && remember(state, session)? =>
-        {
-            Some(refusal(REFUSAL))
+        "Read" | "Grep" | "Glob" => {
+            let target = input("file_path").or_else(|| input("path"));
+            // The mark is looked at first, so git is not asked again once the session was refused.
+            let refused = is_of_a_project(target, cwd)
+                && !state.join(session).exists()
+                && !only_ignored(&[target_of(target, cwd)], cwd)?
+                && remember(state, session)?;
+            refused.then(|| refusal(REFUSAL))
         }
         "Edit" | "Write"
             if input("file_path").is_some_and(|file| is_of_a_project(Some(file), cwd))
@@ -97,8 +113,22 @@ pub fn answer(event: &str, state: &Path) -> Result<Option<String>, HookError> {
         {
             Some(refusal(EDIT_REFUSAL))
         }
-        "Bash" if input("command").is_some_and(|command| reads_project(command, cwd)) => {
-            if state.join(format!("{session}.latt")).exists() {
+        "apply_patch" => {
+            let files = input("command").map(patch_files).unwrap_or_default();
+            let of_project = files.iter().any(|file| is_of_a_project(Some(file), cwd));
+            if of_project && remember(state, &format!("{session}.edit"))? {
+                Some(refusal(EDIT_REFUSAL))
+            } else {
+                None
+            }
+        }
+        "Bash" => {
+            let read = input("command")
+                .map(|command| project_reads(command, cwd))
+                .unwrap_or_default();
+            if read.is_empty() || only_ignored(&read, cwd)? {
+                None
+            } else if state.join(format!("{session}.latt")).exists() {
                 Some(refusal(SHELL_REFUSAL))
             } else if remember(state, &format!("{session}.shell"))? {
                 Some(refusal(FIRST_SHELL_REFUSAL))
@@ -121,12 +151,38 @@ fn refusal(reason: &str) -> String {
     .to_string()
 }
 
+/// The files a patch adds, updates, moves or deletes, as its headers name them.
+fn patch_files(command: &str) -> Vec<&str> {
+    command
+        .lines()
+        .filter_map(|line| {
+            let header = line.strip_prefix("*** ")?;
+            let (kind, path) = header.split_once(": ")?;
+            matches!(kind, "Add File" | "Update File" | "Delete File" | "Move to").then_some(path)
+        })
+        .collect()
+}
+
+/// Whether every target is a file or directory git ignores, which Lantern Lattice's tools do not
+/// show.
+fn only_ignored(targets: &[PathBuf], cwd: &Path) -> Result<bool, HookError> {
+    match project_of(cwd) {
+        Some(project) => all_ignored(project, targets),
+        None => Ok(false),
+    }
+}
+
+/// The path a tool's target names, or the directory the agent works in when it names none.
+fn target_of(target: Option<&str>, cwd: &Path) -> PathBuf {
+    target.map_or_else(|| cwd.to_path_buf(), |target| cwd.join(target))
+}
+
 /// Whether a target lies in the git repository the agent works in, and Lantern Lattice's tools can show it.
 fn is_of_a_project(target: Option<&str>, cwd: &Path) -> bool {
     let Some(project) = project_of(cwd) else {
         return false;
     };
-    let target = target.map_or_else(|| cwd.to_path_buf(), |target| cwd.join(target));
+    let target = target_of(target, cwd);
     let shown = target
         .extension()
         .and_then(|extension| extension.to_str())
@@ -183,7 +239,14 @@ mod tests {
     impl Project {
         fn new() -> Self {
             let dir = TempDir::new().unwrap();
-            fs::create_dir(dir.path().join(".git")).unwrap();
+            std::process::Command::new("git")
+                .args(["init", "-q"])
+                .current_dir(dir.path())
+                .status()
+                .unwrap();
+            fs::write(dir.path().join(".gitignore"), "skipped/\n").unwrap();
+            fs::create_dir(dir.path().join("skipped")).unwrap();
+            fs::write(dir.path().join("skipped/a.txt"), "x\n").unwrap();
             Self { dir }
         }
 
@@ -317,6 +380,49 @@ mod tests {
     }
 
     #[test]
+    fn the_first_patch_of_a_project_file_is_refused_and_then_goes_through() {
+        let project = Project::new();
+        let patch = "*** Begin Patch\n*** Update File: src/lib.rs\n@@\n-a\n+b\n*** End Patch";
+        let first = project
+            .ask("apply_patch", json!({"command": patch}))
+            .unwrap();
+        assert_eq!(decision(&first), "deny");
+        assert!(
+            project
+                .ask("apply_patch", json!({"command": patch}))
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn a_patch_of_nothing_of_the_project_is_not_refused() {
+        let project = Project::new();
+        let elsewhere = "*** Begin Patch\n*** Add File: /elsewhere/a.rs\n+x\n*** End Patch";
+        assert!(
+            project
+                .ask("apply_patch", json!({"command": elsewhere}))
+                .is_none()
+        );
+        assert!(
+            project
+                .ask(
+                    "apply_patch",
+                    json!({"command": "*** Begin Patch\n*** End Patch"})
+                )
+                .is_none()
+        );
+    }
+
+
+    #[test]
+    fn a_patch_names_the_files_its_headers_name() {
+        let patch = "*** Begin Patch\n*** Add File: a.rs\n+x\n*** Update File: src/b.rs\n@@\n-x\n+y\n*** Move to: src/c.rs\n*** Delete File: d.rs\n*** End Patch\n+*** Update File: nope.rs";
+        assert_eq!(patch_files(patch), ["a.rs", "src/b.rs", "src/c.rs", "d.rs"]);
+        assert!(patch_files("*** Begin Patch\n*** End Patch").is_empty());
+        assert!(patch_files("").is_empty());
+    }
+
+    #[test]
     fn once_latt_was_used_a_read_through_the_shell_is_always_refused() {
         let project = Project::new();
         let search = json!({"command": "grep -n x a.rs"});
@@ -331,6 +437,27 @@ mod tests {
                 .is_none()
         );
         assert!(project.ask("Read", json!({"file_path": "a.rs"})).is_none());
+    }
+
+    #[test]
+    fn what_git_ignores_is_never_refused() {
+        let project = Project::new();
+        assert!(
+            project
+                .ask("Read", json!({"file_path": "skipped/a.txt"}))
+                .is_none()
+        );
+        assert!(project.ask("Grep", json!({"path": "skipped"})).is_none());
+        let refused = project.ask("Read", json!({"file_path": "a.rs"})).unwrap();
+        assert_eq!(decision(&refused), "deny");
+
+        project.ask("mcp__plugin_latt_latt__grep", json!({}));
+        for command in ["grep -n x ./skipped/a.txt", "cd skipped && cat a.txt"] {
+            assert!(project.ask("Bash", json!({"command": command})).is_none());
+        }
+        fs::write(project.dir.path().join("a.rs"), "x\n").unwrap();
+        let both = json!({"command": "grep -n x ./skipped/a.txt a.rs"});
+        assert_eq!(decision(&project.ask("Bash", both).unwrap()), "deny");
     }
 
     #[test]
