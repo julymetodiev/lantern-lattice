@@ -93,6 +93,7 @@ pub fn answers(
         by_path: &by_path,
         import_lines: &import_lines,
         shared: RefCell::new(Shared::default()),
+        lines: RefCell::new(HashMap::new()),
     };
     let mut documents = HashMap::new();
     for path in stale {
@@ -126,6 +127,8 @@ struct Asking<'a> {
     by_path: &'a HashMap<&'a Path, &'a ProjectFile>,
     import_lines: &'a HashMap<&'a Path, HashSet<u32>>,
     shared: RefCell<Shared>,
+    /// The lines of each file an answer led to, split once.
+    lines: RefCell<HashMap<&'a Path, Vec<&'a str>>>,
 }
 
 impl Asking<'_> {
@@ -252,9 +255,17 @@ impl Asking<'_> {
     }
 
     fn target(&self, found: &Location) -> Option<Target> {
-        let path = found.path.strip_prefix(self.project).ok()?;
-        let file = self.by_path.get(path)?;
-        let line = file.source.split('\n').nth(found.line as usize)?;
+        let inside = found.path.strip_prefix(self.project).ok()?;
+        // The line comes from the file the answer leads to, which may be another than the one asked
+        // about; each file's lines are split once, as an answer costs the same in a long file.
+        let (path, file) = self.by_path.get_key_value(inside)?;
+        let line = {
+            let mut lines = self.lines.borrow_mut();
+            *lines
+                .entry(*path)
+                .or_insert_with(|| file.source.split('\n').collect())
+                .get(found.line as usize)?
+        };
         let (start, end) = if self.utf16 {
             (
                 utf16_to_byte(line, found.column),

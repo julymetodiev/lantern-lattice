@@ -92,6 +92,7 @@ mod tests {
             file_id: latt_types::FileId::new(1),
             path: PathBuf::from(path),
             source: Arc::from(""),
+            hash: latt_types::ContentHash::compute(b""),
             references: Vec::new().into(),
         }
     }

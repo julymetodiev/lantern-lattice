@@ -123,6 +123,7 @@ impl GraphActor {
                 file_id,
                 path: relative_path,
                 source: content.as_str().into(),
+                hash: content_hash,
                 references: references.into(),
             },
         );
@@ -279,6 +280,7 @@ impl GraphActor {
                     file_id,
                     path,
                     source: content.as_str().into(),
+                    hash,
                     references: references.into(),
                 },
             );

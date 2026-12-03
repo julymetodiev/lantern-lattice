@@ -46,7 +46,7 @@ impl Snapshot {
         let mut sources: Vec<(&Path, ContentHash)> = files
             .iter()
             .filter(|f| f.path.starts_with(root) && language.owns(&f.path))
-            .map(|f| (f.path.as_path(), ContentHash::compute(f.source.as_bytes())))
+            .map(|f| (f.path.as_path(), f.hash))
             .collect();
         let paths: Vec<&Path> = sources.iter().map(|(path, _)| *path).collect();
         let mut manifests = language.manifests(root, &paths);

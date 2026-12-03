@@ -2,13 +2,14 @@
 //! compared by their text, so a line moved by an edit above them changes nothing.
 
 use crate::actor::GraphActor;
+use crate::actor::queries::innermost;
 use crate::changes::{self, ChangedFile};
 use crate::error::GraphError;
 use crate::scanner;
 use latt_parse_core::nodes::MODULE_NAME;
 use latt_protocol::{ChangedSymbol, ImpactResponse, NamedAt, RemovedSymbol};
 use latt_types::{FileId, Language, QualifiedName, Span, Symbol, SymbolId, SymbolKind};
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -270,24 +271,27 @@ impl GraphActor {
     /// place names it, not that it called it: a name that resolves to nothing may be another's.
     fn still_named(&self, removed: Before) -> RemovedSymbol {
         let family = Language::from_path(&removed.path).family();
+        let named: HashSet<SymbolId> = self
+            .graph
+            .find_symbol(&removed.name)
+            .iter()
+            .map(|symbol| symbol.id)
+            .collect();
         let mut named_at = Vec::new();
         for (id, file) in &self.sources {
             if Language::from_path(&file.path).family() != family {
                 continue;
             }
+            // A file's symbols are read once for all the places in it that name the symbol.
+            let symbols = self.graph.symbols_in_file(*id);
             for reference in file.references.iter().filter(|reference| {
                 last_name(&reference.name) == removed.name
-                    && !self.resolves(
-                        *id,
-                        reference.range.start_line,
-                        reference.span,
-                        &removed.name,
-                    )
+                    && !self.resolves(&symbols, reference.range.start_line, reference.span, &named)
             }) {
                 named_at.push(NamedAt {
                     path: file.path.clone(),
                     line: reference.range.start_line,
-                    symbol: self.symbol_at(*id, reference.range.start_line),
+                    symbol: innermost(&symbols, reference.range.start_line),
                 });
             }
         }
@@ -307,16 +311,21 @@ impl GraphActor {
     }
 
     /// Whether the symbol holding a place has an edge from there to a symbol of this name.
-    fn resolves(&self, file: FileId, line: u32, span: Span, name: &str) -> bool {
-        self.graph
-            .symbols_in_file(file)
+    fn resolves(
+        &self,
+        symbols: &[Arc<Symbol>],
+        line: u32,
+        span: Span,
+        named: &HashSet<SymbolId>,
+    ) -> bool {
+        symbols
             .iter()
             .filter(|symbol| symbol.range.start_line <= line && line <= symbol.range.end_line)
             .any(|holder| {
                 self.graph
-                    .get_outgoing(holder.id)
+                    .outgoing(holder.id)
                     .iter()
-                    .any(|(target, edge)| edge.span == span && target.name == name)
+                    .any(|(target, edge)| edge.span == span && named.contains(target))
             })
     }
 }

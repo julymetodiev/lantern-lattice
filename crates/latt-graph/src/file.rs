@@ -271,7 +271,7 @@ impl GraphFile {
 }
 
 /// Where a symbol is, by a binary search of ids.
-pub fn position_of(symbols: fb::Tables<'_, fb::Symbol<'_>>, id: SymbolId) -> Option<usize> {
+fn position_of(symbols: fb::Tables<'_, fb::Symbol<'_>>, id: SymbolId) -> Option<usize> {
     let (mut low, mut high) = (0, symbols.len());
     while low < high {
         let middle = low + (high - low) / 2;

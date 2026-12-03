@@ -266,30 +266,28 @@ impl GraphActor {
                     }
 
                     // Add updated file
-                    match self.sync_add_file(&scanned, &mut symbols, &mut entries) {
+                    let shown = scanned.absolute_path.display().to_string();
+                    match self.sync_add_file(scanned, &mut symbols, &mut entries) {
                         Ok(added_count) => {
                             symbols_added += added_count;
                             files_updated += 1;
                         }
                         Err(e) => {
-                            warn!(
-                                "Failed to update {}: {}",
-                                scanned.absolute_path.display(),
-                                e
-                            );
+                            warn!("Failed to update {}: {}", shown, e);
                         }
                     }
                 }
                 // File unchanged - skip
             } else {
                 // New file - add it
-                match self.sync_add_file(&scanned, &mut symbols, &mut entries) {
+                let shown = scanned.absolute_path.display().to_string();
+                match self.sync_add_file(scanned, &mut symbols, &mut entries) {
                     Ok(added_count) => {
                         symbols_added += added_count;
                         files_added += 1;
                     }
                     Err(e) => {
-                        warn!("Failed to add {}: {}", scanned.absolute_path.display(), e);
+                        warn!("Failed to add {}: {}", shown, e);
                     }
                 }
             }
@@ -339,16 +337,22 @@ impl GraphActor {
     /// Add a file during sync operation: its symbols join those to add when the scan ends.
     pub fn sync_add_file(
         &mut self,
-        scanned: &ScannedFile,
+        scanned: ScannedFile,
         symbols: &mut Vec<Symbol>,
         entries: &mut Vec<FileEntry>,
     ) -> Result<usize, GraphError> {
-        // Read file content
-        let content =
-            std::fs::read_to_string(&scanned.absolute_path).map_err(|source| GraphError::Read {
-                path: scanned.absolute_path.clone(),
+        // The scan read the file to hash it; only what it took on trust is read here.
+        let path = &scanned.absolute_path;
+        let content = match scanned.content {
+            Some(bytes) => String::from_utf8(bytes).map_err(|source| GraphError::Read {
+                path: path.clone(),
+                source: std::io::Error::new(std::io::ErrorKind::InvalidData, source),
+            })?,
+            None => std::fs::read_to_string(path).map_err(|source| GraphError::Read {
+                path: path.clone(),
                 source,
-            })?;
+            })?,
+        };
 
         let (id, new) = self.insert_file(
             scanned.absolute_path.clone(),

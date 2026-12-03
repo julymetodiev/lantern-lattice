@@ -1,6 +1,6 @@
 //! The graph as bytes for a file. Nothing here touches the disk.
 
-use crate::file::{FileEntry, position_of};
+use crate::file::FileEntry;
 use crate::format::{
     BUILT_BY, SharedStrings, VERSION, confidence_number, edge_number, kind_number, language_number,
     visibility_number,
@@ -25,12 +25,18 @@ pub fn encode_edges(graph: fb::Graph<'_>, all_edges: &[(SymbolId, SymbolId, Edge
     let Some(symbols) = graph.symbols() else {
         return Vec::new();
     };
+    // Where each symbol is, found once: an edge asks for both of its ends, and a search each time
+    // is a large part of what a large graph spends on this.
+    let mut positions: HashMap<SymbolId, u32> = HashMap::with_capacity(symbols.len());
+    for position in 0..symbols.len() {
+        positions.insert(SymbolId::new(symbols.get(position).id()), position as u32);
+    }
     let mut edges: Vec<fb::Edge> = all_edges
         .iter()
         .filter_map(|(from, to, edge)| {
             Some(fb::Edge::new(
-                position_of(symbols, *from)? as u32,
-                position_of(symbols, *to)? as u32,
+                *positions.get(from)?,
+                *positions.get(to)?,
                 edge.span.start,
                 edge.span.end,
                 edge_number(edge.kind),

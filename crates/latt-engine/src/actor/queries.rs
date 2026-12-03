@@ -10,7 +10,6 @@ use latt_protocol::{
 };
 use latt_resolve::type_name;
 use latt_types::{FileId, Language, Symbol, SymbolId, SymbolKind};
-use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -31,6 +30,15 @@ pub fn ends_with(segments: &[String], name: &str) -> bool {
                         header.split(" for ").any(|part| type_name(part) == *wanted)
                     })
             })
+}
+
+/// The fullest name of the innermost symbol holding a line, among a file's symbols.
+pub fn innermost(symbols: &[Arc<Symbol>], line: u32) -> Option<String> {
+    symbols
+        .iter()
+        .filter(|symbol| symbol.range.start_line <= line && line <= symbol.range.end_line)
+        .min_by_key(|symbol| symbol.range.end_line - symbol.range.start_line)
+        .map(|symbol| symbol.qualified_name.to_string())
 }
 
 impl GraphActor {
@@ -285,40 +293,29 @@ impl GraphActor {
     /// Search the text of the project's files and say which symbol each match is in. The files are
     /// read off the actor, but it waits: a question after this one sees the same project.
     pub async fn handle_grep(&self, options: GrepOptions) -> Result<GrepResponse, GraphError> {
-        let limit = options.limit.unwrap_or(DEFAULT_GREP_LIMIT) as usize;
+        let most = options.limit.unwrap_or(DEFAULT_GREP_LIMIT) as usize;
         let root = self.root.clone();
-        let (mut matches, too_large) =
-            tokio::task::spawn_blocking(move || grep::search(&root, &options))
+        let (mut matches, total, too_large) =
+            tokio::task::spawn_blocking(move || grep::search(&root, &options, most))
                 .await
                 .map_err(GraphError::Grep)??;
-        let total = matches.len();
-        matches.truncate(limit);
-
-        let ids: HashMap<&Path, FileId> = self
-            .file_paths
-            .iter()
-            .map(|(id, path)| (path.as_path(), *id))
-            .collect();
+        // Matches come in path order, so a file's symbols are read once for all of its matches.
+        let (mut read, mut symbols): (Option<FileId>, Vec<Arc<Symbol>>) = (None, Vec::new());
         for found in &mut matches {
-            if let Some(id) = ids.get(found.path.as_path()) {
-                found.symbol = self.symbol_at(*id, found.line);
+            let Some(tracked) = self.files.get(&self.root.join(&found.path)) else {
+                continue;
+            };
+            if read != Some(tracked.file_id) {
+                symbols = self.graph.symbols_in_file(tracked.file_id);
+                read = Some(tracked.file_id);
             }
+            found.symbol = innermost(&symbols, found.line);
         }
         Ok(GrepResponse {
             matches,
             total,
             too_large,
         })
-    }
-
-    /// The fullest name of the innermost symbol holding a line.
-    pub fn symbol_at(&self, file: FileId, line: u32) -> Option<String> {
-        self.graph
-            .symbols_in_file(file)
-            .iter()
-            .filter(|symbol| symbol.range.start_line <= line && line <= symbol.range.end_line)
-            .min_by_key(|symbol| symbol.range.end_line - symbol.range.start_line)
-            .map(|symbol| symbol.qualified_name.to_string())
     }
 
     /// Handle getting statistics.

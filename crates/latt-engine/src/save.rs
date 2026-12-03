@@ -173,10 +173,10 @@ pub fn save(
         .collect();
     let mut edges = Vec::new();
     for symbol in &symbols {
-        for (target, edge) in graph.get_outgoing(symbol.id) {
+        for (target, edge) in graph.outgoing(symbol.id) {
             edges.push((
                 symbol.id.as_u64(),
-                target.id.as_u64(),
+                target.as_u64(),
                 edge.kind.as_str().to_string(),
                 edge.span.start,
                 edge.span.end,

@@ -52,6 +52,7 @@ pub fn index_at(directory: &Path, sources: &[&str]) -> (CodeGraph, Vec<ProjectFi
             path: PathBuf::from(path),
             references: GoAdapter.extract_references(&tree, file_id).into(),
             source: source.as_str().into(),
+            hash: latt_types::ContentHash::compute(source.as_bytes()),
         });
     }
     (graph, files)

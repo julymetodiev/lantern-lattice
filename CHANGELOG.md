@@ -6,6 +6,21 @@ All notable changes to Mimir are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **A graph change, a link and a view's snapshot cost a fraction of what they did** on a large project. At
+  20 000 symbols and 100 000 edges, the edge encoding of a link goes from 36 ms to 7 ms, as each edge's ends
+  are found in a map of where every symbol is instead of a search each; a snapshot's walk goes from 44 ms
+  to 5 ms, as it no longer decodes a whole symbol for each end of an edge; and a graph change goes from
+  45 ms to 32 ms.
+- `grep` builds only the matches it returns and counts the rest, so a pattern that matches everywhere no
+  longer costs a structure per match; and it reads a file's symbols once for all of its matches.
+- `impact` asks git for the text of every changed file in one `cat-file --batch` instead of a `git show`
+  each: a branch of two hundred changed files no longer waits for two hundred processes.
+- A scan hands on what it read to hash a file, so the file is not read twice; the snapshot of an index
+  takes the hash the engine already holds instead of hashing every source again at each link; and a lookup
+  of a type's methods no longer allocates.
+
 ## [0.6.3] - 2026-12-03
 
 ### Added

@@ -22,7 +22,7 @@ use std::sync::Arc;
 
 use latt_graph::{CodeGraph, EdgeKind};
 use latt_parse_core::ExtractedReference;
-use latt_types::{FileId, Language, SymbolId, SymbolKind};
+use latt_types::{ContentHash, FileId, Language, SymbolId, SymbolKind};
 
 pub use lookup::type_name;
 pub use port::{
@@ -42,6 +42,8 @@ pub struct ProjectFile {
     pub path: PathBuf,
     /// The file's text.
     pub source: Arc<str>,
+    /// A hash of the text, as the file was taken in.
+    pub hash: ContentHash,
     /// References found in the file.
     pub references: Arc<[ExtractedReference]>,
 }

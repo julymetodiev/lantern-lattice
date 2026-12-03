@@ -82,8 +82,8 @@ impl GraphActor {
             let Some(from) = places.get(&symbol.id) else {
                 continue;
             };
-            for (target, edge) in self.graph.get_outgoing(symbol.id) {
-                if let Some(to) = places.get(&target.id) {
+            for (target, edge) in self.graph.outgoing(symbol.id) {
+                if let Some(to) = places.get(&target) {
                     edges.push(SnapshotEdge {
                         from: *from,
                         to: *to,

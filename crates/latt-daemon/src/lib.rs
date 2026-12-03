@@ -258,9 +258,10 @@ async fn watch(
 }
 
 async fn send(writer: &mut OwnedWriteHalf, response: &IpcResponse) -> Result<(), DaemonError> {
-    let encoded = serde_json::to_string(response)? + "\n";
+    let mut encoded = serde_json::to_vec(response)?;
+    encoded.push(b'\n');
     writer
-        .write_all(encoded.as_bytes())
+        .write_all(&encoded)
         .await
         .map_err(io_error("write", Path::new("socket")))
 }

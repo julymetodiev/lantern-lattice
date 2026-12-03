@@ -32,6 +32,10 @@ pub struct ScannedFile {
 
     /// Content hash (computed during scan).
     pub content_hash: ContentHash,
+
+    /// What was read to hash the file, so that no one reads it again; `None` when the hash was
+    /// taken from what was known.
+    pub content: Option<Vec<u8>>,
 }
 
 /// The walk of a scan: what it does not visit is not part of the graph.
@@ -154,17 +158,17 @@ fn scan(root: &Path, known: &Known) -> Vec<ScannedFile> {
                     .single()
             })
             .unwrap_or_else(Utc::now);
-        let content_hash = match known.get(path) {
+        let (content_hash, content) = match known.get(path) {
             Some((size, modified, hash))
                 if *size == metadata.len() && *modified == modified_at.timestamp_millis() =>
             {
-                *hash
+                (*hash, None)
             }
             _ => {
                 let Ok(content) = std::fs::read(path) else {
                     continue;
                 };
-                ContentHash::compute(&content)
+                (ContentHash::compute(&content), Some(content))
             }
         };
         files.push(ScannedFile {
@@ -174,6 +178,7 @@ fn scan(root: &Path, known: &Known) -> Vec<ScannedFile> {
             size: metadata.len(),
             modified_at,
             content_hash,
+            content,
         });
     }
     files

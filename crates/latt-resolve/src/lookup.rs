@@ -89,7 +89,7 @@ pub fn type_name(path: &str) -> &str {
 pub struct SymbolTable {
     by_file: HashMap<FileId, Vec<Arc<Symbol>>>,
     by_name: HashMap<String, Vec<Arc<Symbol>>>,
-    by_owner: HashMap<(String, String), Vec<Arc<Symbol>>>,
+    by_owner: HashMap<String, HashMap<String, Vec<Arc<Symbol>>>>,
     named: HashMap<String, Vec<Arc<Symbol>>>,
     all_by_file: HashMap<FileId, Vec<Arc<Symbol>>>,
 }
@@ -131,7 +131,9 @@ impl SymbolTable {
                 if let Some(owner) = owner_of(&symbol) {
                     table
                         .by_owner
-                        .entry((owner.to_string(), symbol.name.clone()))
+                        .entry(owner.to_string())
+                        .or_default()
+                        .entry(symbol.name.clone())
                         .or_default()
                         .push(symbol.clone());
                 }
@@ -398,7 +400,8 @@ impl SymbolTable {
     /// Methods with this name on a type or trait.
     pub fn methods_of(&self, owner: &str, name: &str) -> &[Arc<Symbol>] {
         self.by_owner
-            .get(&(owner.to_string(), name.to_string()))
+            .get(owner)
+            .and_then(|methods| methods.get(name))
             .map_or(&[], Vec::as_slice)
     }
 
