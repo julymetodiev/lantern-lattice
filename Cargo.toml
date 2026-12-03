@@ -74,19 +74,19 @@ latt-view = { path = "crates/latt-view" }
 latt-view-wire = { path = "crates/latt-view-wire" }
 
 # MCP
-rmcp = { version = "3.11", features = ["server", "macros", "transport-io"] }
+rmcp = { version = "3.12.1", features = ["server", "macros", "transport-io"] }
 schemars = "1.2.3"
 
 # Error handling
 thiserror = "2.0.21"
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 
 # Serialization
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 
 # Hashing
-blake3 = "1.8.7"
+blake3 = "1.8.9"
 
 # Concurrency
 dashmap = "6.2.1"
@@ -111,16 +111,16 @@ tree-sitter-c = "0.24.2"
 tree-sitter-cpp = "0.23.4"
 
 # CLI
-clap = { version = "4.6.9", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 
 # Utilities
 chrono = { version = "0.4.45", features = ["serde"] }
 hex = "0.4.3"
-ignore = "0.4.34"
+ignore = "0.4.35"
 tempfile = "3.27.0"
-notify = { version = "8.2.2", default-features = false, features = ["macos_fsevent"] }
+notify = { version = "9.0.0", default-features = false, features = ["macos_fsevent"] }
 
 # Testing
 assert_cmd = "2.2.2"
