@@ -27,6 +27,10 @@ Codex asks you to trust the hook once, as it does every plugin's: open `/hooks` 
 Settings > Hooks in the desktop app, and trust `latt`. Until then the hook is skipped, and the server
 and the skill work all the same.
 
+A new version comes with `codex plugin add latt@latt` again, after `codex plugin marketplace upgrade latt`
+for a marketplace added from GitHub; one added from a folder is read from the disk as it is. Codex asks
+for the hook's trust again then, as the copy it runs is new.
+
 Nothing else to start. The first tool call in a git repository starts Lantern Lattice's daemon, which
 stops after 30 idle minutes. The first index of a project takes a minute or more; until it is done, an
 answer is marked provisional.
