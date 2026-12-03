@@ -413,7 +413,6 @@ mod tests {
         );
     }
 
-
     #[test]
     fn a_patch_names_the_files_its_headers_name() {
         let patch = "*** Begin Patch\n*** Add File: a.rs\n+x\n*** Update File: src/b.rs\n@@\n-x\n+y\n*** Move to: src/c.rs\n*** Delete File: d.rs\n*** End Patch\n+*** Update File: nope.rs";
