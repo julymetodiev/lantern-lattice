@@ -1,6 +1,6 @@
 {
   "name": "latt",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "The call graph of your project for Codex: who calls a function and what it calls, from the language's own compiler, with edits by symbol.",
   "author": {
     "name": "Julius ML",

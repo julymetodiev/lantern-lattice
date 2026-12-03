@@ -6,6 +6,8 @@ All notable changes to Mimir are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-03
+
 ### Added
 
 - **A plugin for Codex**, in `integrations/codex`: the MCP server, the `latt-code` skill, and a hook that
