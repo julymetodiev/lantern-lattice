@@ -6,6 +6,8 @@ All notable changes to Mimir are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-03
+
 ### Changed
 
 - **A graph change, a link and a view's snapshot cost a fraction of what they did** on a large project. At
