@@ -5,10 +5,11 @@ all-features = true
 
 [advisories]
 # A vulnerability or an unmaintained crate fails the check, unless it is listed here with its reason.
-ignore = []
+# chrono: unmaintained (RUSTSEC-2026-0543), but rmcp and schemars require it; no safe upgrade exists.
+ignore = ["RUSTSEC-2026-0543"]
 
 [licenses]
-allow = ["MIT", "Apache-2.0", "Zlib", "ISC", "Unicode-3.0", "CC0-1.0", "BSD-3-Clause"]
+allow = ["MIT", "Apache-2.0", "Zlib", "ISC", "Unicode-3.0", "CC0-1.0", "BSD-3-Clause", "BSL-1.0"]
 
 [bans]
 multiple-versions = "allow"
