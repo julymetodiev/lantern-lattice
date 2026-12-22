@@ -6,6 +6,15 @@ All notable changes to Mimir are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Every dependency is on its newest version. The versions of the language servers this is tested with are now
+  `tsrs` 7.1.0, `pyrefly` 1.5.3 and `gopls` 0.25.0: another one still runs, and the daemon's log says so.
+
+### Security
+
+- `serde_json` is at 1.0.157, which fixes RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659.
+
 ## [0.6.4] - 2026-12-03
 
 ### Changed
