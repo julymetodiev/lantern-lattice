@@ -2,1465 +2,1596 @@
 // @generated
 extern crate alloc;
 
-
 #[allow(unused_imports, dead_code)]
 pub mod store {
+    extern crate alloc;
+
+    // struct Range, aligned to 4
+    #[repr(transparent)]
+    #[derive(Clone, Copy, PartialEq)]
+    pub struct Range(pub [u8; 16]);
+
+    impl Default for Range {
+        fn default() -> Self {
+            Self([0; 16])
+        }
+    }
+
+    impl ::core::fmt::Debug for Range {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+            f.debug_struct("Range")
+                .field("start_line", &self.start_line())
+                .field("start_col", &self.start_col())
+                .field("end_line", &self.end_line())
+                .field("end_col", &self.end_col())
+                .finish()
+        }
+    }
+
+    impl ::flatbuffers::SimpleToVerifyInSlice for Range {}
+
+    impl<'a> ::flatbuffers::Follow<'a> for Range {
+        type Inner = &'a Range;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            unsafe { <&'a Range>::follow(buf, loc) }
+        }
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for &'a Range {
+        type Inner = &'a Range;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            unsafe { ::flatbuffers::follow_cast_ref::<Range>(buf, loc) }
+        }
+    }
+
+    impl<'b> ::flatbuffers::Push for Range {
+        type Output = Range;
+
+        #[inline]
+        unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+            let src = unsafe { ::core::slice::from_raw_parts(self as *const Range as *const u8, <Self as ::flatbuffers::Push>::size()) };
+            dst.copy_from_slice(src);
+        }
+
+        #[inline]
+        fn alignment() -> ::flatbuffers::PushAlignment {
+            ::flatbuffers::PushAlignment::new(4)
+        }
+    }
+
+    impl<'a> ::flatbuffers::Verifiable for Range {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.in_buffer::<Self>(pos)
+        }
+    }
+
+    impl<'a> Range {
+        #[allow(clippy::too_many_arguments)]
+        pub fn new(
+            start_line: u32,
+            start_col: u32,
+            end_line: u32,
+            end_col: u32,
+        ) -> Self {
+            let mut s = Self([0; 16]);
+            s.set_start_line(start_line);
+            s.set_start_col(start_col);
+            s.set_end_line(end_line);
+            s.set_end_col(end_col);
+            s
+        }
+
+        pub fn start_line(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[0..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_start_line(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[0..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn start_col(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[4..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_start_col(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[4..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn end_line(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[8..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_end_line(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[8..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn end_col(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[12..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_end_col(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[12..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+    }
+
+    // struct Span, aligned to 4
+    #[repr(transparent)]
+    #[derive(Clone, Copy, PartialEq)]
+    pub struct Span(pub [u8; 8]);
+
+    impl Default for Span {
+        fn default() -> Self {
+            Self([0; 8])
+        }
+    }
+
+    impl ::core::fmt::Debug for Span {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+            f.debug_struct("Span")
+                .field("start", &self.start())
+                .field("end", &self.end())
+                .finish()
+        }
+    }
+
+    impl ::flatbuffers::SimpleToVerifyInSlice for Span {}
+
+    impl<'a> ::flatbuffers::Follow<'a> for Span {
+        type Inner = &'a Span;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            unsafe { <&'a Span>::follow(buf, loc) }
+        }
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for &'a Span {
+        type Inner = &'a Span;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            unsafe { ::flatbuffers::follow_cast_ref::<Span>(buf, loc) }
+        }
+    }
+
+    impl<'b> ::flatbuffers::Push for Span {
+        type Output = Span;
+
+        #[inline]
+        unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+            let src = unsafe { ::core::slice::from_raw_parts(self as *const Span as *const u8, <Self as ::flatbuffers::Push>::size()) };
+            dst.copy_from_slice(src);
+        }
+
+        #[inline]
+        fn alignment() -> ::flatbuffers::PushAlignment {
+            ::flatbuffers::PushAlignment::new(4)
+        }
+    }
+
+    impl<'a> ::flatbuffers::Verifiable for Span {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.in_buffer::<Self>(pos)
+        }
+    }
+
+    impl<'a> Span {
+        #[allow(clippy::too_many_arguments)]
+        pub fn new(
+            start: u32,
+            end: u32,
+        ) -> Self {
+            let mut s = Self([0; 8]);
+            s.set_start(start);
+            s.set_end(end);
+            s
+        }
+
+        pub fn start(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[0..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_start(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[0..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn end(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[4..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_end(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[4..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+    }
+
+    pub enum ParameterOffset {}
+
+    #[derive(Copy, Clone, PartialEq)]
+    pub struct Parameter<'a> {
+        pub _tab: ::flatbuffers::Table<'a>,
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for Parameter<'a> {
+        type Inner = Parameter<'a>;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
+        }
+    }
+
+    impl<'a> Parameter<'a> {
+        pub const VT_NAME: ::flatbuffers::VOffsetT = 4;
+        pub const VT_TYPE_ANNOTATION: ::flatbuffers::VOffsetT = 6;
+        pub const VT_DEFAULT_VALUE: ::flatbuffers::VOffsetT = 8;
+
+        #[inline]
+        pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+            Parameter { _tab: table }
+        }
+
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
+            _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+            args: &'args ParameterArgs<'args>
+        ) -> ::flatbuffers::WIPOffset<Parameter<'bldr>> {
+            let mut builder = ParameterBuilder::new(_fbb);
+            if let Some(x) = args.default_value { builder.add_default_value(x); }
+            if let Some(x) = args.type_annotation { builder.add_type_annotation(x); }
+            if let Some(x) = args.name { builder.add_name(x); }
+            builder.finish()
+        }
 
 
-// struct Range, aligned to 4
-#[repr(transparent)]
-#[derive(Clone, Copy, PartialEq)]
-pub struct Range(pub [u8; 16]);
-impl Default for Range { 
-  fn default() -> Self { 
-    Self([0; 16])
-  }
-}
-impl ::core::fmt::Debug for Range {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
-    f.debug_struct("Range")
-      .field("start_line", &self.start_line())
-      .field("start_col", &self.start_col())
-      .field("end_line", &self.end_line())
-      .field("end_col", &self.end_col())
-      .finish()
-  }
-}
+        #[inline]
+        pub fn name(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Parameter::VT_NAME, None)}
+        }
 
-impl ::flatbuffers::SimpleToVerifyInSlice for Range {}
-impl<'a> ::flatbuffers::Follow<'a> for Range {
-  type Inner = &'a Range;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    unsafe { <&'a Range>::follow(buf, loc) }
-  }
-}
-impl<'a> ::flatbuffers::Follow<'a> for &'a Range {
-  type Inner = &'a Range;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    unsafe { ::flatbuffers::follow_cast_ref::<Range>(buf, loc) }
-  }
-}
-impl<'b> ::flatbuffers::Push for Range {
-    type Output = Range;
+        #[inline]
+        pub fn type_annotation(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Parameter::VT_TYPE_ANNOTATION, None)}
+        }
+
+        #[inline]
+        pub fn default_value(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Parameter::VT_DEFAULT_VALUE, None)}
+        }
+    }
+
+    impl ::flatbuffers::Verifiable for Parameter<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.visit_table(pos)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("type_annotation", Self::VT_TYPE_ANNOTATION, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("default_value", Self::VT_DEFAULT_VALUE, false)?
+                .finish();
+            Ok(())
+        }
+    }
+
+    pub struct ParameterArgs<'a> {
+        pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub type_annotation: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub default_value: Option<::flatbuffers::WIPOffset<&'a str>>,
+    }
+
+    impl<'a> Default for ParameterArgs<'a> {
+        #[inline]
+        fn default() -> Self {
+            ParameterArgs {
+                name: None,
+                type_annotation: None,
+                default_value: None,
+            }
+        }
+    }
+
+    pub struct ParameterBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+        fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+    }
+
+    impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> ParameterBuilder<'a, 'b, A> {
+        #[inline]
+        pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Parameter::VT_NAME, name);
+        }
+
+        #[inline]
+        pub fn add_type_annotation(&mut self, type_annotation: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Parameter::VT_TYPE_ANNOTATION, type_annotation);
+        }
+
+        #[inline]
+        pub fn add_default_value(&mut self, default_value: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Parameter::VT_DEFAULT_VALUE, default_value);
+        }
+
+        #[inline]
+        pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> ParameterBuilder<'a, 'b, A> {
+            let start = _fbb.start_table();
+            ParameterBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+
+        #[inline]
+        pub fn finish(self) -> ::flatbuffers::WIPOffset<Parameter<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            ::flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl ::core::fmt::Debug for Parameter<'_> {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            let mut ds = f.debug_struct("Parameter");
+            ds.field("name", &self.name());
+            ds.field("type_annotation", &self.type_annotation());
+            ds.field("default_value", &self.default_value());
+            ds.finish()
+        }
+    }
+
+    pub enum SignatureOffset {}
+
+    #[derive(Copy, Clone, PartialEq)]
+    pub struct Signature<'a> {
+        pub _tab: ::flatbuffers::Table<'a>,
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for Signature<'a> {
+        type Inner = Signature<'a>;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
+        }
+    }
+
+    impl<'a> Signature<'a> {
+        pub const VT_PARAMETERS: ::flatbuffers::VOffsetT = 4;
+        pub const VT_RETURN_TYPE: ::flatbuffers::VOffsetT = 6;
+        pub const VT_TYPE_PARAMETERS: ::flatbuffers::VOffsetT = 8;
+        pub const VT_RAW: ::flatbuffers::VOffsetT = 10;
+
+        #[inline]
+        pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+            Signature { _tab: table }
+        }
+
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
+            _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+            args: &'args SignatureArgs<'args>
+        ) -> ::flatbuffers::WIPOffset<Signature<'bldr>> {
+            let mut builder = SignatureBuilder::new(_fbb);
+            if let Some(x) = args.raw { builder.add_raw(x); }
+            if let Some(x) = args.type_parameters { builder.add_type_parameters(x); }
+            if let Some(x) = args.return_type { builder.add_return_type(x); }
+            if let Some(x) = args.parameters { builder.add_parameters(x); }
+            builder.finish()
+        }
+
+
+        #[inline]
+        pub fn parameters(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Parameter<'a>>>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Parameter>>>>(Signature::VT_PARAMETERS, None)}
+        }
+
+        #[inline]
+        pub fn return_type(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Signature::VT_RETURN_TYPE, None)}
+        }
+
+        #[inline]
+        pub fn type_parameters(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>>>(Signature::VT_TYPE_PARAMETERS, None)}
+        }
+
+        #[inline]
+        pub fn raw(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Signature::VT_RAW, None)}
+        }
+    }
+
+    impl ::flatbuffers::Verifiable for Signature<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.visit_table(pos)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<Parameter>>>>("parameters", Self::VT_PARAMETERS, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("return_type", Self::VT_RETURN_TYPE, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>>>("type_parameters", Self::VT_TYPE_PARAMETERS, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("raw", Self::VT_RAW, false)?
+                .finish();
+            Ok(())
+        }
+    }
+
+    pub struct SignatureArgs<'a> {
+        pub parameters: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Parameter<'a>>>>>,
+        pub return_type: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub type_parameters: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>>>,
+        pub raw: Option<::flatbuffers::WIPOffset<&'a str>>,
+    }
+
+    impl<'a> Default for SignatureArgs<'a> {
+        #[inline]
+        fn default() -> Self {
+            SignatureArgs {
+                parameters: None,
+                return_type: None,
+                type_parameters: None,
+                raw: None,
+            }
+        }
+    }
+
+    pub struct SignatureBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+        fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+    }
+
+    impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> SignatureBuilder<'a, 'b, A> {
+        #[inline]
+        pub fn add_parameters(&mut self, parameters: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<Parameter<'b >>>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Signature::VT_PARAMETERS, parameters);
+        }
+
+        #[inline]
+        pub fn add_return_type(&mut self, return_type: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Signature::VT_RETURN_TYPE, return_type);
+        }
+
+        #[inline]
+        pub fn add_type_parameters(&mut self, type_parameters: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<&'b  str>>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Signature::VT_TYPE_PARAMETERS, type_parameters);
+        }
+
+        #[inline]
+        pub fn add_raw(&mut self, raw: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Signature::VT_RAW, raw);
+        }
+
+        #[inline]
+        pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> SignatureBuilder<'a, 'b, A> {
+            let start = _fbb.start_table();
+            SignatureBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+
+        #[inline]
+        pub fn finish(self) -> ::flatbuffers::WIPOffset<Signature<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            ::flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl ::core::fmt::Debug for Signature<'_> {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            let mut ds = f.debug_struct("Signature");
+            ds.field("parameters", &self.parameters());
+            ds.field("return_type", &self.return_type());
+            ds.field("type_parameters", &self.type_parameters());
+            ds.field("raw", &self.raw());
+            ds.finish()
+        }
+    }
+
+    pub enum SymbolOffset {}
+
+    #[derive(Copy, Clone, PartialEq)]
+    pub struct Symbol<'a> {
+        pub _tab: ::flatbuffers::Table<'a>,
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for Symbol<'a> {
+        type Inner = Symbol<'a>;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
+        }
+    }
+
+    impl<'a> Symbol<'a> {
+        pub const VT_ID: ::flatbuffers::VOffsetT = 4;
+        pub const VT_NAME: ::flatbuffers::VOffsetT = 6;
+        pub const VT_QUALIFIED: ::flatbuffers::VOffsetT = 8;
+        pub const VT_KIND: ::flatbuffers::VOffsetT = 10;
+        pub const VT_LANGUAGE: ::flatbuffers::VOffsetT = 12;
+        pub const VT_FILE: ::flatbuffers::VOffsetT = 14;
+        pub const VT_VISIBILITY: ::flatbuffers::VOffsetT = 16;
+        pub const VT_RANGE: ::flatbuffers::VOffsetT = 18;
+        pub const VT_SPAN: ::flatbuffers::VOffsetT = 20;
+        pub const VT_SIGNATURE: ::flatbuffers::VOffsetT = 22;
+        pub const VT_DOC: ::flatbuffers::VOffsetT = 24;
+
+        #[inline]
+        pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+            Symbol { _tab: table }
+        }
+
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
+            _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+            args: &'args SymbolArgs<'args>
+        ) -> ::flatbuffers::WIPOffset<Symbol<'bldr>> {
+            let mut builder = SymbolBuilder::new(_fbb);
+            builder.add_file(args.file);
+            builder.add_id(args.id);
+            if let Some(x) = args.doc { builder.add_doc(x); }
+            if let Some(x) = args.signature { builder.add_signature(x); }
+            if let Some(x) = args.span { builder.add_span(x); }
+            if let Some(x) = args.range { builder.add_range(x); }
+            if let Some(x) = args.qualified { builder.add_qualified(x); }
+            if let Some(x) = args.name { builder.add_name(x); }
+            builder.add_visibility(args.visibility);
+            builder.add_language(args.language);
+            builder.add_kind(args.kind);
+            builder.finish()
+        }
+
+
+        #[inline]
+        pub fn id(&self) -> u64 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u64>(Symbol::VT_ID, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn key_compare_less_than(&self, o: &Symbol) -> bool {
+            self.id() < o.id()
+        }
+
+        #[inline]
+        pub fn key_compare_with_value(&self, val: u64) -> ::core::cmp::Ordering {
+            let key = self.id();
+            key.cmp(&val)
+        }
+
+        #[inline]
+        pub fn name(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Symbol::VT_NAME, None)}
+        }
+
+        #[inline]
+        pub fn qualified(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>>>(Symbol::VT_QUALIFIED, None)}
+        }
+
+        #[inline]
+        pub fn kind(&self) -> u8 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u8>(Symbol::VT_KIND, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn language(&self) -> u8 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u8>(Symbol::VT_LANGUAGE, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn file(&self) -> u64 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u64>(Symbol::VT_FILE, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn visibility(&self) -> u8 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u8>(Symbol::VT_VISIBILITY, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn range(&self) -> Option<&'a Range> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<Range>(Symbol::VT_RANGE, None)}
+        }
+
+        #[inline]
+        pub fn span(&self) -> Option<&'a Span> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<Span>(Symbol::VT_SPAN, None)}
+        }
+
+        #[inline]
+        pub fn signature(&self) -> Option<Signature<'a>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<Signature>>(Symbol::VT_SIGNATURE, None)}
+        }
+
+        #[inline]
+        pub fn doc(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Symbol::VT_DOC, None)}
+        }
+    }
+
+    impl ::flatbuffers::Verifiable for Symbol<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.visit_table(pos)?
+                .visit_field::<u64>("id", Self::VT_ID, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>>>("qualified", Self::VT_QUALIFIED, false)?
+                .visit_field::<u8>("kind", Self::VT_KIND, false)?
+                .visit_field::<u8>("language", Self::VT_LANGUAGE, false)?
+                .visit_field::<u64>("file", Self::VT_FILE, false)?
+                .visit_field::<u8>("visibility", Self::VT_VISIBILITY, false)?
+                .visit_field::<Range>("range", Self::VT_RANGE, false)?
+                .visit_field::<Span>("span", Self::VT_SPAN, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<Signature>>("signature", Self::VT_SIGNATURE, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("doc", Self::VT_DOC, false)?
+                .finish();
+            Ok(())
+        }
+    }
+
+    pub struct SymbolArgs<'a> {
+        pub id: u64,
+        pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub qualified: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>>>,
+        pub kind: u8,
+        pub language: u8,
+        pub file: u64,
+        pub visibility: u8,
+        pub range: Option<&'a Range>,
+        pub span: Option<&'a Span>,
+        pub signature: Option<::flatbuffers::WIPOffset<Signature<'a>>>,
+        pub doc: Option<::flatbuffers::WIPOffset<&'a str>>,
+    }
+
+    impl<'a> Default for SymbolArgs<'a> {
+        #[inline]
+        fn default() -> Self {
+            SymbolArgs {
+                id: 0,
+                name: None,
+                qualified: None,
+                kind: 0,
+                language: 0,
+                file: 0,
+                visibility: 0,
+                range: None,
+                span: None,
+                signature: None,
+                doc: None,
+            }
+        }
+    }
+
+    pub struct SymbolBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+        fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+    }
+
+    impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> SymbolBuilder<'a, 'b, A> {
+        #[inline]
+        pub fn add_id(&mut self, id: u64) {
+            self.fbb_.push_slot::<u64>(Symbol::VT_ID, id, 0);
+        }
+
+        #[inline]
+        pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Symbol::VT_NAME, name);
+        }
+
+        #[inline]
+        pub fn add_qualified(&mut self, qualified: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<&'b  str>>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Symbol::VT_QUALIFIED, qualified);
+        }
+
+        #[inline]
+        pub fn add_kind(&mut self, kind: u8) {
+            self.fbb_.push_slot::<u8>(Symbol::VT_KIND, kind, 0);
+        }
+
+        #[inline]
+        pub fn add_language(&mut self, language: u8) {
+            self.fbb_.push_slot::<u8>(Symbol::VT_LANGUAGE, language, 0);
+        }
+
+        #[inline]
+        pub fn add_file(&mut self, file: u64) {
+            self.fbb_.push_slot::<u64>(Symbol::VT_FILE, file, 0);
+        }
+
+        #[inline]
+        pub fn add_visibility(&mut self, visibility: u8) {
+            self.fbb_.push_slot::<u8>(Symbol::VT_VISIBILITY, visibility, 0);
+        }
+
+        #[inline]
+        pub fn add_range(&mut self, range: &Range) {
+            self.fbb_.push_slot_always::<&Range>(Symbol::VT_RANGE, range);
+        }
+
+        #[inline]
+        pub fn add_span(&mut self, span: &Span) {
+            self.fbb_.push_slot_always::<&Span>(Symbol::VT_SPAN, span);
+        }
+
+        #[inline]
+        pub fn add_signature(&mut self, signature: ::flatbuffers::WIPOffset<Signature<'b >>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<Signature>>(Symbol::VT_SIGNATURE, signature);
+        }
+
+        #[inline]
+        pub fn add_doc(&mut self, doc: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Symbol::VT_DOC, doc);
+        }
+
+        #[inline]
+        pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> SymbolBuilder<'a, 'b, A> {
+            let start = _fbb.start_table();
+            SymbolBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+
+        #[inline]
+        pub fn finish(self) -> ::flatbuffers::WIPOffset<Symbol<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            ::flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl ::core::fmt::Debug for Symbol<'_> {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            let mut ds = f.debug_struct("Symbol");
+            ds.field("id", &self.id());
+            ds.field("name", &self.name());
+            ds.field("qualified", &self.qualified());
+            ds.field("kind", &self.kind());
+            ds.field("language", &self.language());
+            ds.field("file", &self.file());
+            ds.field("visibility", &self.visibility());
+            ds.field("range", &self.range());
+            ds.field("span", &self.span());
+            ds.field("signature", &self.signature());
+            ds.field("doc", &self.doc());
+            ds.finish()
+        }
+    }
+
+    pub enum NameOffset {}
+
+    #[derive(Copy, Clone, PartialEq)]
+    pub struct Name<'a> {
+        pub _tab: ::flatbuffers::Table<'a>,
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for Name<'a> {
+        type Inner = Name<'a>;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
+        }
+    }
+
+    impl<'a> Name<'a> {
+        pub const VT_NAME: ::flatbuffers::VOffsetT = 4;
+        pub const VT_SYMBOLS: ::flatbuffers::VOffsetT = 6;
+
+        #[inline]
+        pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+            Name { _tab: table }
+        }
+
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
+            _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+            args: &'args NameArgs<'args>
+        ) -> ::flatbuffers::WIPOffset<Name<'bldr>> {
+            let mut builder = NameBuilder::new(_fbb);
+            if let Some(x) = args.symbols { builder.add_symbols(x); }
+            if let Some(x) = args.name { builder.add_name(x); }
+            builder.finish()
+        }
+
+
+        #[inline]
+        pub fn name(&self) -> &'a str {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Name::VT_NAME, None).unwrap()}
+        }
+
+        #[inline]
+        pub fn key_compare_less_than(&self, o: &Name) -> bool {
+            self.name() < o.name()
+        }
+
+        #[inline]
+        pub fn key_compare_with_value(&self, val: & str) -> ::core::cmp::Ordering {
+            let key = self.name();
+            key.cmp(val)
+        }
+
+        #[inline]
+        pub fn symbols(&self) -> Option<::flatbuffers::Vector<'a, u32>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u32>>>(Name::VT_SYMBOLS, None)}
+        }
+    }
+
+    impl ::flatbuffers::Verifiable for Name<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.visit_table(pos)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, true)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u32>>>("symbols", Self::VT_SYMBOLS, false)?
+                .finish();
+            Ok(())
+        }
+    }
+
+    pub struct NameArgs<'a> {
+        pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub symbols: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u32>>>,
+    }
+
+    impl<'a> Default for NameArgs<'a> {
+        #[inline]
+        fn default() -> Self {
+            NameArgs {
+                name: None, // required field
+                symbols: None,
+            }
+        }
+    }
+
+    pub struct NameBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+        fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+    }
+
+    impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> NameBuilder<'a, 'b, A> {
+        #[inline]
+        pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Name::VT_NAME, name);
+        }
+
+        #[inline]
+        pub fn add_symbols(&mut self, symbols: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u32>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Name::VT_SYMBOLS, symbols);
+        }
+
+        #[inline]
+        pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> NameBuilder<'a, 'b, A> {
+            let start = _fbb.start_table();
+            NameBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+
+        #[inline]
+        pub fn finish(self) -> ::flatbuffers::WIPOffset<Name<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            self.fbb_.required(o, Name::VT_NAME,"name");
+            ::flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl ::core::fmt::Debug for Name<'_> {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            let mut ds = f.debug_struct("Name");
+            ds.field("name", &self.name());
+            ds.field("symbols", &self.symbols());
+            ds.finish()
+        }
+    }
+
+    pub enum FileOffset {}
+
+    #[derive(Copy, Clone, PartialEq)]
+    pub struct File<'a> {
+        pub _tab: ::flatbuffers::Table<'a>,
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for File<'a> {
+        type Inner = File<'a>;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
+        }
+    }
+
+    impl<'a> File<'a> {
+        pub const VT_PATH: ::flatbuffers::VOffsetT = 4;
+        pub const VT_ID: ::flatbuffers::VOffsetT = 6;
+        pub const VT_HASH: ::flatbuffers::VOffsetT = 8;
+        pub const VT_SIZE: ::flatbuffers::VOffsetT = 10;
+        pub const VT_MODIFIED: ::flatbuffers::VOffsetT = 12;
+        pub const VT_SYMBOLS: ::flatbuffers::VOffsetT = 14;
+
+        #[inline]
+        pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+            File { _tab: table }
+        }
+
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
+            _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+            args: &'args FileArgs<'args>
+        ) -> ::flatbuffers::WIPOffset<File<'bldr>> {
+            let mut builder = FileBuilder::new(_fbb);
+            builder.add_modified(args.modified);
+            builder.add_size(args.size);
+            builder.add_id(args.id);
+            if let Some(x) = args.symbols { builder.add_symbols(x); }
+            if let Some(x) = args.hash { builder.add_hash(x); }
+            if let Some(x) = args.path { builder.add_path(x); }
+            builder.finish()
+        }
+
+
+        #[inline]
+        pub fn path(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(File::VT_PATH, None)}
+        }
+
+        #[inline]
+        pub fn id(&self) -> u64 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u64>(File::VT_ID, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn key_compare_less_than(&self, o: &File) -> bool {
+            self.id() < o.id()
+        }
+
+        #[inline]
+        pub fn key_compare_with_value(&self, val: u64) -> ::core::cmp::Ordering {
+            let key = self.id();
+            key.cmp(&val)
+        }
+
+        #[inline]
+        pub fn hash(&self) -> Option<::flatbuffers::Vector<'a, u8>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u8>>>(File::VT_HASH, None)}
+        }
+
+        #[inline]
+        pub fn size(&self) -> u64 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u64>(File::VT_SIZE, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn modified(&self) -> i64 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<i64>(File::VT_MODIFIED, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn symbols(&self) -> Option<::flatbuffers::Vector<'a, u32>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u32>>>(File::VT_SYMBOLS, None)}
+        }
+    }
+
+    impl ::flatbuffers::Verifiable for File<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.visit_table(pos)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("path", Self::VT_PATH, false)?
+                .visit_field::<u64>("id", Self::VT_ID, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u8>>>("hash", Self::VT_HASH, false)?
+                .visit_field::<u64>("size", Self::VT_SIZE, false)?
+                .visit_field::<i64>("modified", Self::VT_MODIFIED, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u32>>>("symbols", Self::VT_SYMBOLS, false)?
+                .finish();
+            Ok(())
+        }
+    }
+
+    pub struct FileArgs<'a> {
+        pub path: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub id: u64,
+        pub hash: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u8>>>,
+        pub size: u64,
+        pub modified: i64,
+        pub symbols: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u32>>>,
+    }
+
+    impl<'a> Default for FileArgs<'a> {
+        #[inline]
+        fn default() -> Self {
+            FileArgs {
+                path: None,
+                id: 0,
+                hash: None,
+                size: 0,
+                modified: 0,
+                symbols: None,
+            }
+        }
+    }
+
+    pub struct FileBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+        fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+    }
+
+    impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> FileBuilder<'a, 'b, A> {
+        #[inline]
+        pub fn add_path(&mut self, path: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(File::VT_PATH, path);
+        }
+
+        #[inline]
+        pub fn add_id(&mut self, id: u64) {
+            self.fbb_.push_slot::<u64>(File::VT_ID, id, 0);
+        }
+
+        #[inline]
+        pub fn add_hash(&mut self, hash: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u8>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(File::VT_HASH, hash);
+        }
+
+        #[inline]
+        pub fn add_size(&mut self, size: u64) {
+            self.fbb_.push_slot::<u64>(File::VT_SIZE, size, 0);
+        }
+
+        #[inline]
+        pub fn add_modified(&mut self, modified: i64) {
+            self.fbb_.push_slot::<i64>(File::VT_MODIFIED, modified, 0);
+        }
+
+        #[inline]
+        pub fn add_symbols(&mut self, symbols: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u32>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(File::VT_SYMBOLS, symbols);
+        }
+
+        #[inline]
+        pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> FileBuilder<'a, 'b, A> {
+            let start = _fbb.start_table();
+            FileBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+
+        #[inline]
+        pub fn finish(self) -> ::flatbuffers::WIPOffset<File<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            ::flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl ::core::fmt::Debug for File<'_> {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            let mut ds = f.debug_struct("File");
+            ds.field("path", &self.path());
+            ds.field("id", &self.id());
+            ds.field("hash", &self.hash());
+            ds.field("size", &self.size());
+            ds.field("modified", &self.modified());
+            ds.field("symbols", &self.symbols());
+            ds.finish()
+        }
+    }
+
+    pub enum GraphOffset {}
+
+    #[derive(Copy, Clone, PartialEq)]
+    pub struct Graph<'a> {
+        pub _tab: ::flatbuffers::Table<'a>,
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for Graph<'a> {
+        type Inner = Graph<'a>;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
+        }
+    }
+
+    impl<'a> Graph<'a> {
+        pub const VT_VERSION: ::flatbuffers::VOffsetT = 4;
+        pub const VT_BUILT_BY: ::flatbuffers::VOffsetT = 6;
+        pub const VT_SYMBOLS: ::flatbuffers::VOffsetT = 8;
+        pub const VT_NAMES: ::flatbuffers::VOffsetT = 10;
+        pub const VT_QUALIFIED: ::flatbuffers::VOffsetT = 12;
+        pub const VT_FILES: ::flatbuffers::VOffsetT = 14;
+        pub const VT_STAMP: ::flatbuffers::VOffsetT = 16;
+
+        #[inline]
+        pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+            Graph { _tab: table }
+        }
+
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
+            _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+            args: &'args GraphArgs<'args>
+        ) -> ::flatbuffers::WIPOffset<Graph<'bldr>> {
+            let mut builder = GraphBuilder::new(_fbb);
+            builder.add_stamp(args.stamp);
+            if let Some(x) = args.files { builder.add_files(x); }
+            if let Some(x) = args.qualified { builder.add_qualified(x); }
+            if let Some(x) = args.names { builder.add_names(x); }
+            if let Some(x) = args.symbols { builder.add_symbols(x); }
+            if let Some(x) = args.built_by { builder.add_built_by(x); }
+            builder.add_version(args.version);
+            builder.finish()
+        }
+
+
+        #[inline]
+        pub fn version(&self) -> u32 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u32>(Graph::VT_VERSION, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn built_by(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Graph::VT_BUILT_BY, None)}
+        }
+
+        #[inline]
+        pub fn symbols(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Symbol<'a>>>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Symbol>>>>(Graph::VT_SYMBOLS, None)}
+        }
+
+        #[inline]
+        pub fn names(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name<'a>>>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name>>>>(Graph::VT_NAMES, None)}
+        }
+
+        #[inline]
+        pub fn qualified(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name<'a>>>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name>>>>(Graph::VT_QUALIFIED, None)}
+        }
+
+        #[inline]
+        pub fn files(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<File<'a>>>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<File>>>>(Graph::VT_FILES, None)}
+        }
+
+        #[inline]
+        pub fn stamp(&self) -> u64 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u64>(Graph::VT_STAMP, Some(0)).unwrap()}
+        }
+    }
+
+    impl ::flatbuffers::Verifiable for Graph<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.visit_table(pos)?
+                .visit_field::<u32>("version", Self::VT_VERSION, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("built_by", Self::VT_BUILT_BY, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<Symbol>>>>("symbols", Self::VT_SYMBOLS, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<Name>>>>("names", Self::VT_NAMES, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<Name>>>>("qualified", Self::VT_QUALIFIED, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<File>>>>("files", Self::VT_FILES, false)?
+                .visit_field::<u64>("stamp", Self::VT_STAMP, false)?
+                .finish();
+            Ok(())
+        }
+    }
+
+    pub struct GraphArgs<'a> {
+        pub version: u32,
+        pub built_by: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub symbols: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Symbol<'a>>>>>,
+        pub names: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name<'a>>>>>,
+        pub qualified: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name<'a>>>>>,
+        pub files: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<File<'a>>>>>,
+        pub stamp: u64,
+    }
+
+    impl<'a> Default for GraphArgs<'a> {
+        #[inline]
+        fn default() -> Self {
+            GraphArgs {
+                version: 0,
+                built_by: None,
+                symbols: None,
+                names: None,
+                qualified: None,
+                files: None,
+                stamp: 0,
+            }
+        }
+    }
+
+    pub struct GraphBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+        fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+    }
+
+    impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> GraphBuilder<'a, 'b, A> {
+        #[inline]
+        pub fn add_version(&mut self, version: u32) {
+            self.fbb_.push_slot::<u32>(Graph::VT_VERSION, version, 0);
+        }
+
+        #[inline]
+        pub fn add_built_by(&mut self, built_by: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Graph::VT_BUILT_BY, built_by);
+        }
+
+        #[inline]
+        pub fn add_symbols(&mut self, symbols: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<Symbol<'b >>>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Graph::VT_SYMBOLS, symbols);
+        }
+
+        #[inline]
+        pub fn add_names(&mut self, names: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<Name<'b >>>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Graph::VT_NAMES, names);
+        }
+
+        #[inline]
+        pub fn add_qualified(&mut self, qualified: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<Name<'b >>>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Graph::VT_QUALIFIED, qualified);
+        }
+
+        #[inline]
+        pub fn add_files(&mut self, files: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<File<'b >>>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Graph::VT_FILES, files);
+        }
+
+        #[inline]
+        pub fn add_stamp(&mut self, stamp: u64) {
+            self.fbb_.push_slot::<u64>(Graph::VT_STAMP, stamp, 0);
+        }
+
+        #[inline]
+        pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> GraphBuilder<'a, 'b, A> {
+            let start = _fbb.start_table();
+            GraphBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+
+        #[inline]
+        pub fn finish(self) -> ::flatbuffers::WIPOffset<Graph<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            ::flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl ::core::fmt::Debug for Graph<'_> {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            let mut ds = f.debug_struct("Graph");
+            ds.field("version", &self.version());
+            ds.field("built_by", &self.built_by());
+            ds.field("symbols", &self.symbols());
+            ds.field("names", &self.names());
+            ds.field("qualified", &self.qualified());
+            ds.field("files", &self.files());
+            ds.field("stamp", &self.stamp());
+            ds.finish()
+        }
+    }
+
+    /// Verifies that a buffer of bytes contains a `Graph`
+    /// and returns it.
+    /// Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `root_as_graph_unchecked`.
     #[inline]
-    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
-        let src = unsafe { ::core::slice::from_raw_parts(self as *const Range as *const u8, <Self as ::flatbuffers::Push>::size()) };
-        dst.copy_from_slice(src);
+    pub fn root_as_graph(buf: &[u8]) -> Result<Graph<'_>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::root::<Graph>(buf)
     }
+
+    /// Verifies that a buffer of bytes contains a size prefixed
+    /// `Graph` and returns it.
+    /// Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `size_prefixed_root_as_graph_unchecked`.
     #[inline]
-    fn alignment() -> ::flatbuffers::PushAlignment {
-        ::flatbuffers::PushAlignment::new(4)
+    pub fn size_prefixed_root_as_graph(buf: &[u8]) -> Result<Graph<'_>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::size_prefixed_root::<Graph>(buf)
     }
-}
 
-impl<'a> ::flatbuffers::Verifiable for Range {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.in_buffer::<Self>(pos)
-  }
-}
-
-impl<'a> Range {
-  #[allow(clippy::too_many_arguments)]
-  pub fn new(
-    start_line: u32,
-    start_col: u32,
-    end_line: u32,
-    end_col: u32,
-  ) -> Self {
-    let mut s = Self([0; 16]);
-    s.set_start_line(start_line);
-    s.set_start_col(start_col);
-    s.set_end_line(end_line);
-    s.set_end_col(end_col);
-    s
-  }
-
-  pub fn start_line(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[0..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_start_line(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[0..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-    }
-  }
-
-  pub fn start_col(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[4..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_start_col(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[4..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-    }
-  }
-
-  pub fn end_line(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[8..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_end_line(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[8..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-    }
-  }
-
-  pub fn end_col(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[12..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_end_col(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[12..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-    }
-  }
-
-}
-
-// struct Span, aligned to 4
-#[repr(transparent)]
-#[derive(Clone, Copy, PartialEq)]
-pub struct Span(pub [u8; 8]);
-impl Default for Span { 
-  fn default() -> Self { 
-    Self([0; 8])
-  }
-}
-impl ::core::fmt::Debug for Span {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
-    f.debug_struct("Span")
-      .field("start", &self.start())
-      .field("end", &self.end())
-      .finish()
-  }
-}
-
-impl ::flatbuffers::SimpleToVerifyInSlice for Span {}
-impl<'a> ::flatbuffers::Follow<'a> for Span {
-  type Inner = &'a Span;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    unsafe { <&'a Span>::follow(buf, loc) }
-  }
-}
-impl<'a> ::flatbuffers::Follow<'a> for &'a Span {
-  type Inner = &'a Span;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    unsafe { ::flatbuffers::follow_cast_ref::<Span>(buf, loc) }
-  }
-}
-impl<'b> ::flatbuffers::Push for Span {
-    type Output = Span;
+    /// Verifies, with the given options, that a buffer of bytes
+    /// contains a `Graph` and returns it.
+    /// Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `root_as_graph_unchecked`.
     #[inline]
-    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
-        let src = unsafe { ::core::slice::from_raw_parts(self as *const Span as *const u8, <Self as ::flatbuffers::Push>::size()) };
-        dst.copy_from_slice(src);
+    pub fn root_as_graph_with_opts<'b, 'o>(
+        opts: &'o ::flatbuffers::VerifierOptions,
+        buf: &'b [u8],
+    ) -> Result<Graph<'b>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::root_with_opts::<Graph<'b>>(opts, buf)
     }
+
+    /// Verifies, with the given verifier options, that a buffer of
+    /// bytes contains a size prefixed `Graph` and returns
+    /// it. Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `root_as_graph_unchecked`.
     #[inline]
-    fn alignment() -> ::flatbuffers::PushAlignment {
-        ::flatbuffers::PushAlignment::new(4)
+    pub fn size_prefixed_root_as_graph_with_opts<'b, 'o>(
+        opts: &'o ::flatbuffers::VerifierOptions,
+        buf: &'b [u8],
+    ) -> Result<Graph<'b>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::size_prefixed_root_with_opts::<Graph<'b>>(opts, buf)
     }
-}
 
-impl<'a> ::flatbuffers::Verifiable for Span {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.in_buffer::<Self>(pos)
-  }
-}
-
-impl<'a> Span {
-  #[allow(clippy::too_many_arguments)]
-  pub fn new(
-    start: u32,
-    end: u32,
-  ) -> Self {
-    let mut s = Self([0; 8]);
-    s.set_start(start);
-    s.set_end(end);
-    s
-  }
-
-  pub fn start(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[0..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_start(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[0..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    /// Assumes, without verification, that a buffer of bytes contains a Graph and returns it.
+    /// # Safety
+    /// Callers must trust the given bytes do indeed contain a valid `Graph`.
+    #[inline]
+    pub unsafe fn root_as_graph_unchecked(buf: &[u8]) -> Graph<'_> {
+        unsafe { ::flatbuffers::root_unchecked::<Graph>(buf) }
     }
-  }
 
-  pub fn end(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[4..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_end(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[4..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    /// Assumes, without verification, that a buffer of bytes contains a size prefixed Graph and returns it.
+    /// # Safety
+    /// Callers must trust the given bytes do indeed contain a valid size prefixed `Graph`.
+    #[inline]
+    pub unsafe fn size_prefixed_root_as_graph_unchecked(buf: &[u8]) -> Graph<'_> {
+        unsafe { ::flatbuffers::size_prefixed_root_unchecked::<Graph>(buf) }
     }
-  }
 
-}
-
-pub enum ParameterOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct Parameter<'a> {
-  pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for Parameter<'a> {
-  type Inner = Parameter<'a>;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
-  }
-}
-
-impl<'a> Parameter<'a> {
-  pub const VT_NAME: ::flatbuffers::VOffsetT = 4;
-  pub const VT_TYPE_ANNOTATION: ::flatbuffers::VOffsetT = 6;
-  pub const VT_DEFAULT_VALUE: ::flatbuffers::VOffsetT = 8;
-
-  #[inline]
-  pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-    Parameter { _tab: table }
-  }
-  #[allow(unused_mut)]
-  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
-    _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-    args: &'args ParameterArgs<'args>
-  ) -> ::flatbuffers::WIPOffset<Parameter<'bldr>> {
-    let mut builder = ParameterBuilder::new(_fbb);
-    if let Some(x) = args.default_value { builder.add_default_value(x); }
-    if let Some(x) = args.type_annotation { builder.add_type_annotation(x); }
-    if let Some(x) = args.name { builder.add_name(x); }
-    builder.finish()
-  }
-
-
-  #[inline]
-  pub fn name(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Parameter::VT_NAME, None)}
-  }
-  #[inline]
-  pub fn type_annotation(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Parameter::VT_TYPE_ANNOTATION, None)}
-  }
-  #[inline]
-  pub fn default_value(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Parameter::VT_DEFAULT_VALUE, None)}
-  }
-}
-
-impl ::flatbuffers::Verifiable for Parameter<'_> {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.visit_table(pos)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("type_annotation", Self::VT_TYPE_ANNOTATION, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("default_value", Self::VT_DEFAULT_VALUE, false)?
-     .finish();
-    Ok(())
-  }
-}
-pub struct ParameterArgs<'a> {
-    pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub type_annotation: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub default_value: Option<::flatbuffers::WIPOffset<&'a str>>,
-}
-impl<'a> Default for ParameterArgs<'a> {
-  #[inline]
-  fn default() -> Self {
-    ParameterArgs {
-      name: None,
-      type_annotation: None,
-      default_value: None,
+    #[inline]
+    pub fn finish_graph_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(
+        fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        root: ::flatbuffers::WIPOffset<Graph<'a>>
+    ) {
+        fbb.finish(root, None);
     }
-  }
-}
 
-pub struct ParameterBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-  fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-  start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> ParameterBuilder<'a, 'b, A> {
-  #[inline]
-  pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Parameter::VT_NAME, name);
-  }
-  #[inline]
-  pub fn add_type_annotation(&mut self, type_annotation: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Parameter::VT_TYPE_ANNOTATION, type_annotation);
-  }
-  #[inline]
-  pub fn add_default_value(&mut self, default_value: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Parameter::VT_DEFAULT_VALUE, default_value);
-  }
-  #[inline]
-  pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> ParameterBuilder<'a, 'b, A> {
-    let start = _fbb.start_table();
-    ParameterBuilder {
-      fbb_: _fbb,
-      start_: start,
+    #[inline]
+    pub fn finish_size_prefixed_graph_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(
+        fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        root: ::flatbuffers::WIPOffset<Graph<'a>>
+    ) {
+        fbb.finish_size_prefixed(root, None);
     }
-  }
-  #[inline]
-  pub fn finish(self) -> ::flatbuffers::WIPOffset<Parameter<'a>> {
-    let o = self.fbb_.end_table(self.start_);
-    ::flatbuffers::WIPOffset::new(o.value())
-  }
-}
-
-impl ::core::fmt::Debug for Parameter<'_> {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-    let mut ds = f.debug_struct("Parameter");
-      ds.field("name", &self.name());
-      ds.field("type_annotation", &self.type_annotation());
-      ds.field("default_value", &self.default_value());
-      ds.finish()
-  }
-}
-pub enum SignatureOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct Signature<'a> {
-  pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for Signature<'a> {
-  type Inner = Signature<'a>;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
-  }
-}
-
-impl<'a> Signature<'a> {
-  pub const VT_PARAMETERS: ::flatbuffers::VOffsetT = 4;
-  pub const VT_RETURN_TYPE: ::flatbuffers::VOffsetT = 6;
-  pub const VT_TYPE_PARAMETERS: ::flatbuffers::VOffsetT = 8;
-  pub const VT_RAW: ::flatbuffers::VOffsetT = 10;
-
-  #[inline]
-  pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-    Signature { _tab: table }
-  }
-  #[allow(unused_mut)]
-  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
-    _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-    args: &'args SignatureArgs<'args>
-  ) -> ::flatbuffers::WIPOffset<Signature<'bldr>> {
-    let mut builder = SignatureBuilder::new(_fbb);
-    if let Some(x) = args.raw { builder.add_raw(x); }
-    if let Some(x) = args.type_parameters { builder.add_type_parameters(x); }
-    if let Some(x) = args.return_type { builder.add_return_type(x); }
-    if let Some(x) = args.parameters { builder.add_parameters(x); }
-    builder.finish()
-  }
-
-
-  #[inline]
-  pub fn parameters(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Parameter<'a>>>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Parameter>>>>(Signature::VT_PARAMETERS, None)}
-  }
-  #[inline]
-  pub fn return_type(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Signature::VT_RETURN_TYPE, None)}
-  }
-  #[inline]
-  pub fn type_parameters(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>>>(Signature::VT_TYPE_PARAMETERS, None)}
-  }
-  #[inline]
-  pub fn raw(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Signature::VT_RAW, None)}
-  }
-}
-
-impl ::flatbuffers::Verifiable for Signature<'_> {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.visit_table(pos)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<Parameter>>>>("parameters", Self::VT_PARAMETERS, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("return_type", Self::VT_RETURN_TYPE, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>>>("type_parameters", Self::VT_TYPE_PARAMETERS, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("raw", Self::VT_RAW, false)?
-     .finish();
-    Ok(())
-  }
-}
-pub struct SignatureArgs<'a> {
-    pub parameters: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Parameter<'a>>>>>,
-    pub return_type: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub type_parameters: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>>>,
-    pub raw: Option<::flatbuffers::WIPOffset<&'a str>>,
-}
-impl<'a> Default for SignatureArgs<'a> {
-  #[inline]
-  fn default() -> Self {
-    SignatureArgs {
-      parameters: None,
-      return_type: None,
-      type_parameters: None,
-      raw: None,
-    }
-  }
-}
-
-pub struct SignatureBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-  fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-  start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> SignatureBuilder<'a, 'b, A> {
-  #[inline]
-  pub fn add_parameters(&mut self, parameters: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<Parameter<'b >>>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Signature::VT_PARAMETERS, parameters);
-  }
-  #[inline]
-  pub fn add_return_type(&mut self, return_type: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Signature::VT_RETURN_TYPE, return_type);
-  }
-  #[inline]
-  pub fn add_type_parameters(&mut self, type_parameters: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<&'b  str>>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Signature::VT_TYPE_PARAMETERS, type_parameters);
-  }
-  #[inline]
-  pub fn add_raw(&mut self, raw: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Signature::VT_RAW, raw);
-  }
-  #[inline]
-  pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> SignatureBuilder<'a, 'b, A> {
-    let start = _fbb.start_table();
-    SignatureBuilder {
-      fbb_: _fbb,
-      start_: start,
-    }
-  }
-  #[inline]
-  pub fn finish(self) -> ::flatbuffers::WIPOffset<Signature<'a>> {
-    let o = self.fbb_.end_table(self.start_);
-    ::flatbuffers::WIPOffset::new(o.value())
-  }
-}
-
-impl ::core::fmt::Debug for Signature<'_> {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-    let mut ds = f.debug_struct("Signature");
-      ds.field("parameters", &self.parameters());
-      ds.field("return_type", &self.return_type());
-      ds.field("type_parameters", &self.type_parameters());
-      ds.field("raw", &self.raw());
-      ds.finish()
-  }
-}
-pub enum SymbolOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct Symbol<'a> {
-  pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for Symbol<'a> {
-  type Inner = Symbol<'a>;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
-  }
-}
-
-impl<'a> Symbol<'a> {
-  pub const VT_ID: ::flatbuffers::VOffsetT = 4;
-  pub const VT_NAME: ::flatbuffers::VOffsetT = 6;
-  pub const VT_QUALIFIED: ::flatbuffers::VOffsetT = 8;
-  pub const VT_KIND: ::flatbuffers::VOffsetT = 10;
-  pub const VT_LANGUAGE: ::flatbuffers::VOffsetT = 12;
-  pub const VT_FILE: ::flatbuffers::VOffsetT = 14;
-  pub const VT_VISIBILITY: ::flatbuffers::VOffsetT = 16;
-  pub const VT_RANGE: ::flatbuffers::VOffsetT = 18;
-  pub const VT_SPAN: ::flatbuffers::VOffsetT = 20;
-  pub const VT_SIGNATURE: ::flatbuffers::VOffsetT = 22;
-  pub const VT_DOC: ::flatbuffers::VOffsetT = 24;
-
-  #[inline]
-  pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-    Symbol { _tab: table }
-  }
-  #[allow(unused_mut)]
-  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
-    _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-    args: &'args SymbolArgs<'args>
-  ) -> ::flatbuffers::WIPOffset<Symbol<'bldr>> {
-    let mut builder = SymbolBuilder::new(_fbb);
-    builder.add_file(args.file);
-    builder.add_id(args.id);
-    if let Some(x) = args.doc { builder.add_doc(x); }
-    if let Some(x) = args.signature { builder.add_signature(x); }
-    if let Some(x) = args.span { builder.add_span(x); }
-    if let Some(x) = args.range { builder.add_range(x); }
-    if let Some(x) = args.qualified { builder.add_qualified(x); }
-    if let Some(x) = args.name { builder.add_name(x); }
-    builder.add_visibility(args.visibility);
-    builder.add_language(args.language);
-    builder.add_kind(args.kind);
-    builder.finish()
-  }
-
-
-  #[inline]
-  pub fn id(&self) -> u64 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u64>(Symbol::VT_ID, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn key_compare_less_than(&self, o: &Symbol) -> bool {
-    self.id() < o.id()
-  }
-
-  #[inline]
-  pub fn key_compare_with_value(&self, val: u64) -> ::core::cmp::Ordering {
-    let key = self.id();
-    key.cmp(&val)
-  }
-  #[inline]
-  pub fn name(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Symbol::VT_NAME, None)}
-  }
-  #[inline]
-  pub fn qualified(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>>>(Symbol::VT_QUALIFIED, None)}
-  }
-  #[inline]
-  pub fn kind(&self) -> u8 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u8>(Symbol::VT_KIND, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn language(&self) -> u8 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u8>(Symbol::VT_LANGUAGE, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn file(&self) -> u64 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u64>(Symbol::VT_FILE, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn visibility(&self) -> u8 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u8>(Symbol::VT_VISIBILITY, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn range(&self) -> Option<&'a Range> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<Range>(Symbol::VT_RANGE, None)}
-  }
-  #[inline]
-  pub fn span(&self) -> Option<&'a Span> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<Span>(Symbol::VT_SPAN, None)}
-  }
-  #[inline]
-  pub fn signature(&self) -> Option<Signature<'a>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<Signature>>(Symbol::VT_SIGNATURE, None)}
-  }
-  #[inline]
-  pub fn doc(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Symbol::VT_DOC, None)}
-  }
-}
-
-impl ::flatbuffers::Verifiable for Symbol<'_> {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.visit_table(pos)?
-     .visit_field::<u64>("id", Self::VT_ID, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>>>("qualified", Self::VT_QUALIFIED, false)?
-     .visit_field::<u8>("kind", Self::VT_KIND, false)?
-     .visit_field::<u8>("language", Self::VT_LANGUAGE, false)?
-     .visit_field::<u64>("file", Self::VT_FILE, false)?
-     .visit_field::<u8>("visibility", Self::VT_VISIBILITY, false)?
-     .visit_field::<Range>("range", Self::VT_RANGE, false)?
-     .visit_field::<Span>("span", Self::VT_SPAN, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<Signature>>("signature", Self::VT_SIGNATURE, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("doc", Self::VT_DOC, false)?
-     .finish();
-    Ok(())
-  }
-}
-pub struct SymbolArgs<'a> {
-    pub id: u64,
-    pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub qualified: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>>>,
-    pub kind: u8,
-    pub language: u8,
-    pub file: u64,
-    pub visibility: u8,
-    pub range: Option<&'a Range>,
-    pub span: Option<&'a Span>,
-    pub signature: Option<::flatbuffers::WIPOffset<Signature<'a>>>,
-    pub doc: Option<::flatbuffers::WIPOffset<&'a str>>,
-}
-impl<'a> Default for SymbolArgs<'a> {
-  #[inline]
-  fn default() -> Self {
-    SymbolArgs {
-      id: 0,
-      name: None,
-      qualified: None,
-      kind: 0,
-      language: 0,
-      file: 0,
-      visibility: 0,
-      range: None,
-      span: None,
-      signature: None,
-      doc: None,
-    }
-  }
-}
-
-pub struct SymbolBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-  fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-  start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> SymbolBuilder<'a, 'b, A> {
-  #[inline]
-  pub fn add_id(&mut self, id: u64) {
-    self.fbb_.push_slot::<u64>(Symbol::VT_ID, id, 0);
-  }
-  #[inline]
-  pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Symbol::VT_NAME, name);
-  }
-  #[inline]
-  pub fn add_qualified(&mut self, qualified: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<&'b  str>>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Symbol::VT_QUALIFIED, qualified);
-  }
-  #[inline]
-  pub fn add_kind(&mut self, kind: u8) {
-    self.fbb_.push_slot::<u8>(Symbol::VT_KIND, kind, 0);
-  }
-  #[inline]
-  pub fn add_language(&mut self, language: u8) {
-    self.fbb_.push_slot::<u8>(Symbol::VT_LANGUAGE, language, 0);
-  }
-  #[inline]
-  pub fn add_file(&mut self, file: u64) {
-    self.fbb_.push_slot::<u64>(Symbol::VT_FILE, file, 0);
-  }
-  #[inline]
-  pub fn add_visibility(&mut self, visibility: u8) {
-    self.fbb_.push_slot::<u8>(Symbol::VT_VISIBILITY, visibility, 0);
-  }
-  #[inline]
-  pub fn add_range(&mut self, range: &Range) {
-    self.fbb_.push_slot_always::<&Range>(Symbol::VT_RANGE, range);
-  }
-  #[inline]
-  pub fn add_span(&mut self, span: &Span) {
-    self.fbb_.push_slot_always::<&Span>(Symbol::VT_SPAN, span);
-  }
-  #[inline]
-  pub fn add_signature(&mut self, signature: ::flatbuffers::WIPOffset<Signature<'b >>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<Signature>>(Symbol::VT_SIGNATURE, signature);
-  }
-  #[inline]
-  pub fn add_doc(&mut self, doc: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Symbol::VT_DOC, doc);
-  }
-  #[inline]
-  pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> SymbolBuilder<'a, 'b, A> {
-    let start = _fbb.start_table();
-    SymbolBuilder {
-      fbb_: _fbb,
-      start_: start,
-    }
-  }
-  #[inline]
-  pub fn finish(self) -> ::flatbuffers::WIPOffset<Symbol<'a>> {
-    let o = self.fbb_.end_table(self.start_);
-    ::flatbuffers::WIPOffset::new(o.value())
-  }
-}
-
-impl ::core::fmt::Debug for Symbol<'_> {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-    let mut ds = f.debug_struct("Symbol");
-      ds.field("id", &self.id());
-      ds.field("name", &self.name());
-      ds.field("qualified", &self.qualified());
-      ds.field("kind", &self.kind());
-      ds.field("language", &self.language());
-      ds.field("file", &self.file());
-      ds.field("visibility", &self.visibility());
-      ds.field("range", &self.range());
-      ds.field("span", &self.span());
-      ds.field("signature", &self.signature());
-      ds.field("doc", &self.doc());
-      ds.finish()
-  }
-}
-pub enum NameOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct Name<'a> {
-  pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for Name<'a> {
-  type Inner = Name<'a>;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
-  }
-}
-
-impl<'a> Name<'a> {
-  pub const VT_NAME: ::flatbuffers::VOffsetT = 4;
-  pub const VT_SYMBOLS: ::flatbuffers::VOffsetT = 6;
-
-  #[inline]
-  pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-    Name { _tab: table }
-  }
-  #[allow(unused_mut)]
-  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
-    _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-    args: &'args NameArgs<'args>
-  ) -> ::flatbuffers::WIPOffset<Name<'bldr>> {
-    let mut builder = NameBuilder::new(_fbb);
-    if let Some(x) = args.symbols { builder.add_symbols(x); }
-    if let Some(x) = args.name { builder.add_name(x); }
-    builder.finish()
-  }
-
-
-  #[inline]
-  pub fn name(&self) -> &'a str {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Name::VT_NAME, None).unwrap()}
-  }
-  #[inline]
-  pub fn key_compare_less_than(&self, o: &Name) -> bool {
-    self.name() < o.name()
-  }
-
-  #[inline]
-  pub fn key_compare_with_value(&self, val: & str) -> ::core::cmp::Ordering {
-    let key = self.name();
-    key.cmp(val)
-  }
-  #[inline]
-  pub fn symbols(&self) -> Option<::flatbuffers::Vector<'a, u32>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u32>>>(Name::VT_SYMBOLS, None)}
-  }
-}
-
-impl ::flatbuffers::Verifiable for Name<'_> {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.visit_table(pos)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, true)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u32>>>("symbols", Self::VT_SYMBOLS, false)?
-     .finish();
-    Ok(())
-  }
-}
-pub struct NameArgs<'a> {
-    pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub symbols: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u32>>>,
-}
-impl<'a> Default for NameArgs<'a> {
-  #[inline]
-  fn default() -> Self {
-    NameArgs {
-      name: None, // required field
-      symbols: None,
-    }
-  }
-}
-
-pub struct NameBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-  fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-  start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> NameBuilder<'a, 'b, A> {
-  #[inline]
-  pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Name::VT_NAME, name);
-  }
-  #[inline]
-  pub fn add_symbols(&mut self, symbols: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u32>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Name::VT_SYMBOLS, symbols);
-  }
-  #[inline]
-  pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> NameBuilder<'a, 'b, A> {
-    let start = _fbb.start_table();
-    NameBuilder {
-      fbb_: _fbb,
-      start_: start,
-    }
-  }
-  #[inline]
-  pub fn finish(self) -> ::flatbuffers::WIPOffset<Name<'a>> {
-    let o = self.fbb_.end_table(self.start_);
-    self.fbb_.required(o, Name::VT_NAME,"name");
-    ::flatbuffers::WIPOffset::new(o.value())
-  }
-}
-
-impl ::core::fmt::Debug for Name<'_> {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-    let mut ds = f.debug_struct("Name");
-      ds.field("name", &self.name());
-      ds.field("symbols", &self.symbols());
-      ds.finish()
-  }
-}
-pub enum FileOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct File<'a> {
-  pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for File<'a> {
-  type Inner = File<'a>;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
-  }
-}
-
-impl<'a> File<'a> {
-  pub const VT_PATH: ::flatbuffers::VOffsetT = 4;
-  pub const VT_ID: ::flatbuffers::VOffsetT = 6;
-  pub const VT_HASH: ::flatbuffers::VOffsetT = 8;
-  pub const VT_SIZE: ::flatbuffers::VOffsetT = 10;
-  pub const VT_MODIFIED: ::flatbuffers::VOffsetT = 12;
-  pub const VT_SYMBOLS: ::flatbuffers::VOffsetT = 14;
-
-  #[inline]
-  pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-    File { _tab: table }
-  }
-  #[allow(unused_mut)]
-  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
-    _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-    args: &'args FileArgs<'args>
-  ) -> ::flatbuffers::WIPOffset<File<'bldr>> {
-    let mut builder = FileBuilder::new(_fbb);
-    builder.add_modified(args.modified);
-    builder.add_size(args.size);
-    builder.add_id(args.id);
-    if let Some(x) = args.symbols { builder.add_symbols(x); }
-    if let Some(x) = args.hash { builder.add_hash(x); }
-    if let Some(x) = args.path { builder.add_path(x); }
-    builder.finish()
-  }
-
-
-  #[inline]
-  pub fn path(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(File::VT_PATH, None)}
-  }
-  #[inline]
-  pub fn id(&self) -> u64 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u64>(File::VT_ID, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn key_compare_less_than(&self, o: &File) -> bool {
-    self.id() < o.id()
-  }
-
-  #[inline]
-  pub fn key_compare_with_value(&self, val: u64) -> ::core::cmp::Ordering {
-    let key = self.id();
-    key.cmp(&val)
-  }
-  #[inline]
-  pub fn hash(&self) -> Option<::flatbuffers::Vector<'a, u8>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u8>>>(File::VT_HASH, None)}
-  }
-  #[inline]
-  pub fn size(&self) -> u64 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u64>(File::VT_SIZE, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn modified(&self) -> i64 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<i64>(File::VT_MODIFIED, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn symbols(&self) -> Option<::flatbuffers::Vector<'a, u32>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u32>>>(File::VT_SYMBOLS, None)}
-  }
-}
-
-impl ::flatbuffers::Verifiable for File<'_> {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.visit_table(pos)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("path", Self::VT_PATH, false)?
-     .visit_field::<u64>("id", Self::VT_ID, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u8>>>("hash", Self::VT_HASH, false)?
-     .visit_field::<u64>("size", Self::VT_SIZE, false)?
-     .visit_field::<i64>("modified", Self::VT_MODIFIED, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u32>>>("symbols", Self::VT_SYMBOLS, false)?
-     .finish();
-    Ok(())
-  }
-}
-pub struct FileArgs<'a> {
-    pub path: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub id: u64,
-    pub hash: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u8>>>,
-    pub size: u64,
-    pub modified: i64,
-    pub symbols: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u32>>>,
-}
-impl<'a> Default for FileArgs<'a> {
-  #[inline]
-  fn default() -> Self {
-    FileArgs {
-      path: None,
-      id: 0,
-      hash: None,
-      size: 0,
-      modified: 0,
-      symbols: None,
-    }
-  }
-}
-
-pub struct FileBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-  fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-  start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> FileBuilder<'a, 'b, A> {
-  #[inline]
-  pub fn add_path(&mut self, path: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(File::VT_PATH, path);
-  }
-  #[inline]
-  pub fn add_id(&mut self, id: u64) {
-    self.fbb_.push_slot::<u64>(File::VT_ID, id, 0);
-  }
-  #[inline]
-  pub fn add_hash(&mut self, hash: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u8>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(File::VT_HASH, hash);
-  }
-  #[inline]
-  pub fn add_size(&mut self, size: u64) {
-    self.fbb_.push_slot::<u64>(File::VT_SIZE, size, 0);
-  }
-  #[inline]
-  pub fn add_modified(&mut self, modified: i64) {
-    self.fbb_.push_slot::<i64>(File::VT_MODIFIED, modified, 0);
-  }
-  #[inline]
-  pub fn add_symbols(&mut self, symbols: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u32>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(File::VT_SYMBOLS, symbols);
-  }
-  #[inline]
-  pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> FileBuilder<'a, 'b, A> {
-    let start = _fbb.start_table();
-    FileBuilder {
-      fbb_: _fbb,
-      start_: start,
-    }
-  }
-  #[inline]
-  pub fn finish(self) -> ::flatbuffers::WIPOffset<File<'a>> {
-    let o = self.fbb_.end_table(self.start_);
-    ::flatbuffers::WIPOffset::new(o.value())
-  }
-}
-
-impl ::core::fmt::Debug for File<'_> {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-    let mut ds = f.debug_struct("File");
-      ds.field("path", &self.path());
-      ds.field("id", &self.id());
-      ds.field("hash", &self.hash());
-      ds.field("size", &self.size());
-      ds.field("modified", &self.modified());
-      ds.field("symbols", &self.symbols());
-      ds.finish()
-  }
-}
-pub enum GraphOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct Graph<'a> {
-  pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for Graph<'a> {
-  type Inner = Graph<'a>;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
-  }
-}
-
-impl<'a> Graph<'a> {
-  pub const VT_VERSION: ::flatbuffers::VOffsetT = 4;
-  pub const VT_BUILT_BY: ::flatbuffers::VOffsetT = 6;
-  pub const VT_SYMBOLS: ::flatbuffers::VOffsetT = 8;
-  pub const VT_NAMES: ::flatbuffers::VOffsetT = 10;
-  pub const VT_QUALIFIED: ::flatbuffers::VOffsetT = 12;
-  pub const VT_FILES: ::flatbuffers::VOffsetT = 14;
-  pub const VT_STAMP: ::flatbuffers::VOffsetT = 16;
-
-  #[inline]
-  pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-    Graph { _tab: table }
-  }
-  #[allow(unused_mut)]
-  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
-    _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-    args: &'args GraphArgs<'args>
-  ) -> ::flatbuffers::WIPOffset<Graph<'bldr>> {
-    let mut builder = GraphBuilder::new(_fbb);
-    builder.add_stamp(args.stamp);
-    if let Some(x) = args.files { builder.add_files(x); }
-    if let Some(x) = args.qualified { builder.add_qualified(x); }
-    if let Some(x) = args.names { builder.add_names(x); }
-    if let Some(x) = args.symbols { builder.add_symbols(x); }
-    if let Some(x) = args.built_by { builder.add_built_by(x); }
-    builder.add_version(args.version);
-    builder.finish()
-  }
-
-
-  #[inline]
-  pub fn version(&self) -> u32 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u32>(Graph::VT_VERSION, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn built_by(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Graph::VT_BUILT_BY, None)}
-  }
-  #[inline]
-  pub fn symbols(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Symbol<'a>>>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Symbol>>>>(Graph::VT_SYMBOLS, None)}
-  }
-  #[inline]
-  pub fn names(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name<'a>>>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name>>>>(Graph::VT_NAMES, None)}
-  }
-  #[inline]
-  pub fn qualified(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name<'a>>>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name>>>>(Graph::VT_QUALIFIED, None)}
-  }
-  #[inline]
-  pub fn files(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<File<'a>>>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<File>>>>(Graph::VT_FILES, None)}
-  }
-  #[inline]
-  pub fn stamp(&self) -> u64 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u64>(Graph::VT_STAMP, Some(0)).unwrap()}
-  }
-}
-
-impl ::flatbuffers::Verifiable for Graph<'_> {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.visit_table(pos)?
-     .visit_field::<u32>("version", Self::VT_VERSION, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("built_by", Self::VT_BUILT_BY, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<Symbol>>>>("symbols", Self::VT_SYMBOLS, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<Name>>>>("names", Self::VT_NAMES, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<Name>>>>("qualified", Self::VT_QUALIFIED, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<File>>>>("files", Self::VT_FILES, false)?
-     .visit_field::<u64>("stamp", Self::VT_STAMP, false)?
-     .finish();
-    Ok(())
-  }
-}
-pub struct GraphArgs<'a> {
-    pub version: u32,
-    pub built_by: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub symbols: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Symbol<'a>>>>>,
-    pub names: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name<'a>>>>>,
-    pub qualified: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Name<'a>>>>>,
-    pub files: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<File<'a>>>>>,
-    pub stamp: u64,
-}
-impl<'a> Default for GraphArgs<'a> {
-  #[inline]
-  fn default() -> Self {
-    GraphArgs {
-      version: 0,
-      built_by: None,
-      symbols: None,
-      names: None,
-      qualified: None,
-      files: None,
-      stamp: 0,
-    }
-  }
-}
-
-pub struct GraphBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-  fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-  start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> GraphBuilder<'a, 'b, A> {
-  #[inline]
-  pub fn add_version(&mut self, version: u32) {
-    self.fbb_.push_slot::<u32>(Graph::VT_VERSION, version, 0);
-  }
-  #[inline]
-  pub fn add_built_by(&mut self, built_by: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Graph::VT_BUILT_BY, built_by);
-  }
-  #[inline]
-  pub fn add_symbols(&mut self, symbols: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<Symbol<'b >>>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Graph::VT_SYMBOLS, symbols);
-  }
-  #[inline]
-  pub fn add_names(&mut self, names: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<Name<'b >>>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Graph::VT_NAMES, names);
-  }
-  #[inline]
-  pub fn add_qualified(&mut self, qualified: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<Name<'b >>>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Graph::VT_QUALIFIED, qualified);
-  }
-  #[inline]
-  pub fn add_files(&mut self, files: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<File<'b >>>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Graph::VT_FILES, files);
-  }
-  #[inline]
-  pub fn add_stamp(&mut self, stamp: u64) {
-    self.fbb_.push_slot::<u64>(Graph::VT_STAMP, stamp, 0);
-  }
-  #[inline]
-  pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> GraphBuilder<'a, 'b, A> {
-    let start = _fbb.start_table();
-    GraphBuilder {
-      fbb_: _fbb,
-      start_: start,
-    }
-  }
-  #[inline]
-  pub fn finish(self) -> ::flatbuffers::WIPOffset<Graph<'a>> {
-    let o = self.fbb_.end_table(self.start_);
-    ::flatbuffers::WIPOffset::new(o.value())
-  }
-}
-
-impl ::core::fmt::Debug for Graph<'_> {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-    let mut ds = f.debug_struct("Graph");
-      ds.field("version", &self.version());
-      ds.field("built_by", &self.built_by());
-      ds.field("symbols", &self.symbols());
-      ds.field("names", &self.names());
-      ds.field("qualified", &self.qualified());
-      ds.field("files", &self.files());
-      ds.field("stamp", &self.stamp());
-      ds.finish()
-  }
-}
-#[inline]
-/// Verifies that a buffer of bytes contains a `Graph`
-/// and returns it.
-/// Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `root_as_graph_unchecked`.
-pub fn root_as_graph(buf: &[u8]) -> Result<Graph<'_>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::root::<Graph>(buf)
-}
-#[inline]
-/// Verifies that a buffer of bytes contains a size prefixed
-/// `Graph` and returns it.
-/// Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `size_prefixed_root_as_graph_unchecked`.
-pub fn size_prefixed_root_as_graph(buf: &[u8]) -> Result<Graph<'_>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::size_prefixed_root::<Graph>(buf)
-}
-#[inline]
-/// Verifies, with the given options, that a buffer of bytes
-/// contains a `Graph` and returns it.
-/// Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `root_as_graph_unchecked`.
-pub fn root_as_graph_with_opts<'b, 'o>(
-  opts: &'o ::flatbuffers::VerifierOptions,
-  buf: &'b [u8],
-) -> Result<Graph<'b>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::root_with_opts::<Graph<'b>>(opts, buf)
-}
-#[inline]
-/// Verifies, with the given verifier options, that a buffer of
-/// bytes contains a size prefixed `Graph` and returns
-/// it. Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `root_as_graph_unchecked`.
-pub fn size_prefixed_root_as_graph_with_opts<'b, 'o>(
-  opts: &'o ::flatbuffers::VerifierOptions,
-  buf: &'b [u8],
-) -> Result<Graph<'b>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::size_prefixed_root_with_opts::<Graph<'b>>(opts, buf)
-}
-#[inline]
-/// Assumes, without verification, that a buffer of bytes contains a Graph and returns it.
-/// # Safety
-/// Callers must trust the given bytes do indeed contain a valid `Graph`.
-pub unsafe fn root_as_graph_unchecked(buf: &[u8]) -> Graph<'_> {
-  unsafe { ::flatbuffers::root_unchecked::<Graph>(buf) }
-}
-#[inline]
-/// Assumes, without verification, that a buffer of bytes contains a size prefixed Graph and returns it.
-/// # Safety
-/// Callers must trust the given bytes do indeed contain a valid size prefixed `Graph`.
-pub unsafe fn size_prefixed_root_as_graph_unchecked(buf: &[u8]) -> Graph<'_> {
-  unsafe { ::flatbuffers::size_prefixed_root_unchecked::<Graph>(buf) }
-}
-#[inline]
-pub fn finish_graph_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(
-    fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-    root: ::flatbuffers::WIPOffset<Graph<'a>>) {
-  fbb.finish(root, None);
-}
-
-#[inline]
-pub fn finish_size_prefixed_graph_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>, root: ::flatbuffers::WIPOffset<Graph<'a>>) {
-  fbb.finish_size_prefixed(root, None);
-}
-}  // pub mod store
-
+} // pub mod store

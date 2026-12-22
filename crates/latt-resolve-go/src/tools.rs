@@ -5,7 +5,7 @@
 use latt_resolve_scip::check_version;
 
 const SCIP_GO_TESTED: &str = "0.2.10";
-const GOPLS_TESTED: &str = "0.24.0";
+const GOPLS_TESTED: &str = "0.25.0";
 
 pub const GO: &str = "go";
 pub const SCIP_GO: &str = "scip-go";

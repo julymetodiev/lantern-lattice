@@ -15,7 +15,7 @@ latt-protocol.workspace = true
 latt-types.workspace = true
 latt-view-wire.workspace = true
 axum = { version = "0.8.9", features = ["ws"] }
-getrandom = "0.4.3"
+getrandom = "0.4.4"
 thiserror.workspace = true
 tokio.workspace = true
 tracing.workspace = true

@@ -2,838 +2,904 @@
 // @generated
 extern crate alloc;
 
-
 #[allow(unused_imports, dead_code)]
 pub mod refs {
+    extern crate alloc;
+
+    // struct Place, aligned to 4
+    #[repr(transparent)]
+    #[derive(Clone, Copy, PartialEq)]
+    pub struct Place(pub [u8; 24]);
+
+    impl Default for Place {
+        fn default() -> Self {
+            Self([0; 24])
+        }
+    }
+
+    impl ::core::fmt::Debug for Place {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+            f.debug_struct("Place")
+                .field("start_line", &self.start_line())
+                .field("start_col", &self.start_col())
+                .field("end_line", &self.end_line())
+                .field("end_col", &self.end_col())
+                .field("start", &self.start())
+                .field("end", &self.end())
+                .finish()
+        }
+    }
+
+    impl ::flatbuffers::SimpleToVerifyInSlice for Place {}
+
+    impl<'a> ::flatbuffers::Follow<'a> for Place {
+        type Inner = &'a Place;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            unsafe { <&'a Place>::follow(buf, loc) }
+        }
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for &'a Place {
+        type Inner = &'a Place;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            unsafe { ::flatbuffers::follow_cast_ref::<Place>(buf, loc) }
+        }
+    }
+
+    impl<'b> ::flatbuffers::Push for Place {
+        type Output = Place;
+
+        #[inline]
+        unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+            let src = unsafe { ::core::slice::from_raw_parts(self as *const Place as *const u8, <Self as ::flatbuffers::Push>::size()) };
+            dst.copy_from_slice(src);
+        }
+
+        #[inline]
+        fn alignment() -> ::flatbuffers::PushAlignment {
+            ::flatbuffers::PushAlignment::new(4)
+        }
+    }
+
+    impl<'a> ::flatbuffers::Verifiable for Place {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.in_buffer::<Self>(pos)
+        }
+    }
+
+    impl<'a> Place {
+        #[allow(clippy::too_many_arguments)]
+        pub fn new(
+            start_line: u32,
+            start_col: u32,
+            end_line: u32,
+            end_col: u32,
+            start: u32,
+            end: u32,
+        ) -> Self {
+            let mut s = Self([0; 24]);
+            s.set_start_line(start_line);
+            s.set_start_col(start_col);
+            s.set_end_line(end_line);
+            s.set_end_col(end_col);
+            s.set_start(start);
+            s.set_end(end);
+            s
+        }
+
+        pub fn start_line(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[0..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_start_line(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[0..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn start_col(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[4..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_start_col(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[4..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn end_line(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[8..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_end_line(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[8..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn end_col(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[12..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_end_col(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[12..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn start(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[16..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_start(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[16..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn end(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[20..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_end(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[20..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+    }
+
+    pub enum ReferenceOffset {}
+
+    #[derive(Copy, Clone, PartialEq)]
+    pub struct Reference<'a> {
+        pub _tab: ::flatbuffers::Table<'a>,
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for Reference<'a> {
+        type Inner = Reference<'a>;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
+        }
+    }
+
+    impl<'a> Reference<'a> {
+        pub const VT_NAME: ::flatbuffers::VOffsetT = 4;
+        pub const VT_KIND: ::flatbuffers::VOffsetT = 6;
+        pub const VT_PLACE: ::flatbuffers::VOffsetT = 8;
+        pub const VT_CONFIDENCE: ::flatbuffers::VOffsetT = 10;
+        pub const VT_CONTEXT: ::flatbuffers::VOffsetT = 12;
+        pub const VT_CONTAINER: ::flatbuffers::VOffsetT = 14;
+        pub const VT_CALL_FORM: ::flatbuffers::VOffsetT = 16;
+        pub const VT_RECEIVER_LINE: ::flatbuffers::VOffsetT = 18;
+        pub const VT_RECEIVER_COL: ::flatbuffers::VOffsetT = 20;
+
+        #[inline]
+        pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+            Reference { _tab: table }
+        }
+
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
+            _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+            args: &'args ReferenceArgs<'args>
+        ) -> ::flatbuffers::WIPOffset<Reference<'bldr>> {
+            let mut builder = ReferenceBuilder::new(_fbb);
+            builder.add_receiver_col(args.receiver_col);
+            builder.add_receiver_line(args.receiver_line);
+            if let Some(x) = args.container { builder.add_container(x); }
+            if let Some(x) = args.context { builder.add_context(x); }
+            if let Some(x) = args.place { builder.add_place(x); }
+            if let Some(x) = args.name { builder.add_name(x); }
+            builder.add_call_form(args.call_form);
+            builder.add_confidence(args.confidence);
+            builder.add_kind(args.kind);
+            builder.finish()
+        }
 
 
-// struct Place, aligned to 4
-#[repr(transparent)]
-#[derive(Clone, Copy, PartialEq)]
-pub struct Place(pub [u8; 24]);
-impl Default for Place { 
-  fn default() -> Self { 
-    Self([0; 24])
-  }
-}
-impl ::core::fmt::Debug for Place {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
-    f.debug_struct("Place")
-      .field("start_line", &self.start_line())
-      .field("start_col", &self.start_col())
-      .field("end_line", &self.end_line())
-      .field("end_col", &self.end_col())
-      .field("start", &self.start())
-      .field("end", &self.end())
-      .finish()
-  }
-}
+        #[inline]
+        pub fn name(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Reference::VT_NAME, None)}
+        }
 
-impl ::flatbuffers::SimpleToVerifyInSlice for Place {}
-impl<'a> ::flatbuffers::Follow<'a> for Place {
-  type Inner = &'a Place;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    unsafe { <&'a Place>::follow(buf, loc) }
-  }
-}
-impl<'a> ::flatbuffers::Follow<'a> for &'a Place {
-  type Inner = &'a Place;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    unsafe { ::flatbuffers::follow_cast_ref::<Place>(buf, loc) }
-  }
-}
-impl<'b> ::flatbuffers::Push for Place {
-    type Output = Place;
+        #[inline]
+        pub fn kind(&self) -> u8 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u8>(Reference::VT_KIND, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn place(&self) -> Option<&'a Place> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<Place>(Reference::VT_PLACE, None)}
+        }
+
+        #[inline]
+        pub fn confidence(&self) -> u8 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u8>(Reference::VT_CONFIDENCE, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn context(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Reference::VT_CONTEXT, None)}
+        }
+
+        #[inline]
+        pub fn container(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Reference::VT_CONTAINER, None)}
+        }
+
+        #[inline]
+        pub fn call_form(&self) -> u8 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u8>(Reference::VT_CALL_FORM, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn receiver_line(&self) -> u32 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u32>(Reference::VT_RECEIVER_LINE, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn receiver_col(&self) -> u32 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u32>(Reference::VT_RECEIVER_COL, Some(0)).unwrap()}
+        }
+    }
+
+    impl ::flatbuffers::Verifiable for Reference<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.visit_table(pos)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
+                .visit_field::<u8>("kind", Self::VT_KIND, false)?
+                .visit_field::<Place>("place", Self::VT_PLACE, false)?
+                .visit_field::<u8>("confidence", Self::VT_CONFIDENCE, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("context", Self::VT_CONTEXT, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("container", Self::VT_CONTAINER, false)?
+                .visit_field::<u8>("call_form", Self::VT_CALL_FORM, false)?
+                .visit_field::<u32>("receiver_line", Self::VT_RECEIVER_LINE, false)?
+                .visit_field::<u32>("receiver_col", Self::VT_RECEIVER_COL, false)?
+                .finish();
+            Ok(())
+        }
+    }
+
+    pub struct ReferenceArgs<'a> {
+        pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub kind: u8,
+        pub place: Option<&'a Place>,
+        pub confidence: u8,
+        pub context: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub container: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub call_form: u8,
+        pub receiver_line: u32,
+        pub receiver_col: u32,
+    }
+
+    impl<'a> Default for ReferenceArgs<'a> {
+        #[inline]
+        fn default() -> Self {
+            ReferenceArgs {
+                name: None,
+                kind: 0,
+                place: None,
+                confidence: 0,
+                context: None,
+                container: None,
+                call_form: 0,
+                receiver_line: 0,
+                receiver_col: 0,
+            }
+        }
+    }
+
+    pub struct ReferenceBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+        fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+    }
+
+    impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> ReferenceBuilder<'a, 'b, A> {
+        #[inline]
+        pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Reference::VT_NAME, name);
+        }
+
+        #[inline]
+        pub fn add_kind(&mut self, kind: u8) {
+            self.fbb_.push_slot::<u8>(Reference::VT_KIND, kind, 0);
+        }
+
+        #[inline]
+        pub fn add_place(&mut self, place: &Place) {
+            self.fbb_.push_slot_always::<&Place>(Reference::VT_PLACE, place);
+        }
+
+        #[inline]
+        pub fn add_confidence(&mut self, confidence: u8) {
+            self.fbb_.push_slot::<u8>(Reference::VT_CONFIDENCE, confidence, 0);
+        }
+
+        #[inline]
+        pub fn add_context(&mut self, context: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Reference::VT_CONTEXT, context);
+        }
+
+        #[inline]
+        pub fn add_container(&mut self, container: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Reference::VT_CONTAINER, container);
+        }
+
+        #[inline]
+        pub fn add_call_form(&mut self, call_form: u8) {
+            self.fbb_.push_slot::<u8>(Reference::VT_CALL_FORM, call_form, 0);
+        }
+
+        #[inline]
+        pub fn add_receiver_line(&mut self, receiver_line: u32) {
+            self.fbb_.push_slot::<u32>(Reference::VT_RECEIVER_LINE, receiver_line, 0);
+        }
+
+        #[inline]
+        pub fn add_receiver_col(&mut self, receiver_col: u32) {
+            self.fbb_.push_slot::<u32>(Reference::VT_RECEIVER_COL, receiver_col, 0);
+        }
+
+        #[inline]
+        pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> ReferenceBuilder<'a, 'b, A> {
+            let start = _fbb.start_table();
+            ReferenceBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+
+        #[inline]
+        pub fn finish(self) -> ::flatbuffers::WIPOffset<Reference<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            ::flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl ::core::fmt::Debug for Reference<'_> {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            let mut ds = f.debug_struct("Reference");
+            ds.field("name", &self.name());
+            ds.field("kind", &self.kind());
+            ds.field("place", &self.place());
+            ds.field("confidence", &self.confidence());
+            ds.field("context", &self.context());
+            ds.field("container", &self.container());
+            ds.field("call_form", &self.call_form());
+            ds.field("receiver_line", &self.receiver_line());
+            ds.field("receiver_col", &self.receiver_col());
+            ds.finish()
+        }
+    }
+
+    pub enum FileReferencesOffset {}
+
+    #[derive(Copy, Clone, PartialEq)]
+    pub struct FileReferences<'a> {
+        pub _tab: ::flatbuffers::Table<'a>,
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for FileReferences<'a> {
+        type Inner = FileReferences<'a>;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
+        }
+    }
+
+    impl<'a> FileReferences<'a> {
+        pub const VT_ID: ::flatbuffers::VOffsetT = 4;
+        pub const VT_HASH: ::flatbuffers::VOffsetT = 6;
+        pub const VT_REFERENCES: ::flatbuffers::VOffsetT = 8;
+
+        #[inline]
+        pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+            FileReferences { _tab: table }
+        }
+
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
+            _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+            args: &'args FileReferencesArgs<'args>
+        ) -> ::flatbuffers::WIPOffset<FileReferences<'bldr>> {
+            let mut builder = FileReferencesBuilder::new(_fbb);
+            builder.add_id(args.id);
+            if let Some(x) = args.references { builder.add_references(x); }
+            if let Some(x) = args.hash { builder.add_hash(x); }
+            builder.finish()
+        }
+
+
+        #[inline]
+        pub fn id(&self) -> u64 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u64>(FileReferences::VT_ID, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn key_compare_less_than(&self, o: &FileReferences) -> bool {
+            self.id() < o.id()
+        }
+
+        #[inline]
+        pub fn key_compare_with_value(&self, val: u64) -> ::core::cmp::Ordering {
+            let key = self.id();
+            key.cmp(&val)
+        }
+
+        #[inline]
+        pub fn hash(&self) -> Option<::flatbuffers::Vector<'a, u8>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u8>>>(FileReferences::VT_HASH, None)}
+        }
+
+        #[inline]
+        pub fn references(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Reference<'a>>>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Reference>>>>(FileReferences::VT_REFERENCES, None)}
+        }
+    }
+
+    impl ::flatbuffers::Verifiable for FileReferences<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.visit_table(pos)?
+                .visit_field::<u64>("id", Self::VT_ID, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u8>>>("hash", Self::VT_HASH, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<Reference>>>>("references", Self::VT_REFERENCES, false)?
+                .finish();
+            Ok(())
+        }
+    }
+
+    pub struct FileReferencesArgs<'a> {
+        pub id: u64,
+        pub hash: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u8>>>,
+        pub references: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Reference<'a>>>>>,
+    }
+
+    impl<'a> Default for FileReferencesArgs<'a> {
+        #[inline]
+        fn default() -> Self {
+            FileReferencesArgs {
+                id: 0,
+                hash: None,
+                references: None,
+            }
+        }
+    }
+
+    pub struct FileReferencesBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+        fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+    }
+
+    impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> FileReferencesBuilder<'a, 'b, A> {
+        #[inline]
+        pub fn add_id(&mut self, id: u64) {
+            self.fbb_.push_slot::<u64>(FileReferences::VT_ID, id, 0);
+        }
+
+        #[inline]
+        pub fn add_hash(&mut self, hash: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u8>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(FileReferences::VT_HASH, hash);
+        }
+
+        #[inline]
+        pub fn add_references(&mut self, references: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<Reference<'b >>>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(FileReferences::VT_REFERENCES, references);
+        }
+
+        #[inline]
+        pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> FileReferencesBuilder<'a, 'b, A> {
+            let start = _fbb.start_table();
+            FileReferencesBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+
+        #[inline]
+        pub fn finish(self) -> ::flatbuffers::WIPOffset<FileReferences<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            ::flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl ::core::fmt::Debug for FileReferences<'_> {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            let mut ds = f.debug_struct("FileReferences");
+            ds.field("id", &self.id());
+            ds.field("hash", &self.hash());
+            ds.field("references", &self.references());
+            ds.finish()
+        }
+    }
+
+    pub enum ReferencesOffset {}
+
+    #[derive(Copy, Clone, PartialEq)]
+    pub struct References<'a> {
+        pub _tab: ::flatbuffers::Table<'a>,
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for References<'a> {
+        type Inner = References<'a>;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
+        }
+    }
+
+    impl<'a> References<'a> {
+        pub const VT_VERSION: ::flatbuffers::VOffsetT = 4;
+        pub const VT_BUILT_BY: ::flatbuffers::VOffsetT = 6;
+        pub const VT_FILES: ::flatbuffers::VOffsetT = 8;
+
+        #[inline]
+        pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+            References { _tab: table }
+        }
+
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
+            _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+            args: &'args ReferencesArgs<'args>
+        ) -> ::flatbuffers::WIPOffset<References<'bldr>> {
+            let mut builder = ReferencesBuilder::new(_fbb);
+            if let Some(x) = args.files { builder.add_files(x); }
+            if let Some(x) = args.built_by { builder.add_built_by(x); }
+            builder.add_version(args.version);
+            builder.finish()
+        }
+
+
+        #[inline]
+        pub fn version(&self) -> u32 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u32>(References::VT_VERSION, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn built_by(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(References::VT_BUILT_BY, None)}
+        }
+
+        #[inline]
+        pub fn files(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<FileReferences<'a>>>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<FileReferences>>>>(References::VT_FILES, None)}
+        }
+    }
+
+    impl ::flatbuffers::Verifiable for References<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.visit_table(pos)?
+                .visit_field::<u32>("version", Self::VT_VERSION, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("built_by", Self::VT_BUILT_BY, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<FileReferences>>>>("files", Self::VT_FILES, false)?
+                .finish();
+            Ok(())
+        }
+    }
+
+    pub struct ReferencesArgs<'a> {
+        pub version: u32,
+        pub built_by: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub files: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<FileReferences<'a>>>>>,
+    }
+
+    impl<'a> Default for ReferencesArgs<'a> {
+        #[inline]
+        fn default() -> Self {
+            ReferencesArgs {
+                version: 0,
+                built_by: None,
+                files: None,
+            }
+        }
+    }
+
+    pub struct ReferencesBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+        fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+    }
+
+    impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> ReferencesBuilder<'a, 'b, A> {
+        #[inline]
+        pub fn add_version(&mut self, version: u32) {
+            self.fbb_.push_slot::<u32>(References::VT_VERSION, version, 0);
+        }
+
+        #[inline]
+        pub fn add_built_by(&mut self, built_by: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(References::VT_BUILT_BY, built_by);
+        }
+
+        #[inline]
+        pub fn add_files(&mut self, files: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<FileReferences<'b >>>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(References::VT_FILES, files);
+        }
+
+        #[inline]
+        pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> ReferencesBuilder<'a, 'b, A> {
+            let start = _fbb.start_table();
+            ReferencesBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+
+        #[inline]
+        pub fn finish(self) -> ::flatbuffers::WIPOffset<References<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            ::flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl ::core::fmt::Debug for References<'_> {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            let mut ds = f.debug_struct("References");
+            ds.field("version", &self.version());
+            ds.field("built_by", &self.built_by());
+            ds.field("files", &self.files());
+            ds.finish()
+        }
+    }
+
+    /// Verifies that a buffer of bytes contains a `References`
+    /// and returns it.
+    /// Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `root_as_references_unchecked`.
     #[inline]
-    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
-        let src = unsafe { ::core::slice::from_raw_parts(self as *const Place as *const u8, <Self as ::flatbuffers::Push>::size()) };
-        dst.copy_from_slice(src);
+    pub fn root_as_references(buf: &[u8]) -> Result<References<'_>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::root::<References>(buf)
     }
+
+    /// Verifies that a buffer of bytes contains a size prefixed
+    /// `References` and returns it.
+    /// Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `size_prefixed_root_as_references_unchecked`.
     #[inline]
-    fn alignment() -> ::flatbuffers::PushAlignment {
-        ::flatbuffers::PushAlignment::new(4)
+    pub fn size_prefixed_root_as_references(buf: &[u8]) -> Result<References<'_>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::size_prefixed_root::<References>(buf)
     }
-}
 
-impl<'a> ::flatbuffers::Verifiable for Place {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.in_buffer::<Self>(pos)
-  }
-}
-
-impl<'a> Place {
-  #[allow(clippy::too_many_arguments)]
-  pub fn new(
-    start_line: u32,
-    start_col: u32,
-    end_line: u32,
-    end_col: u32,
-    start: u32,
-    end: u32,
-  ) -> Self {
-    let mut s = Self([0; 24]);
-    s.set_start_line(start_line);
-    s.set_start_col(start_col);
-    s.set_end_line(end_line);
-    s.set_end_col(end_col);
-    s.set_start(start);
-    s.set_end(end);
-    s
-  }
-
-  pub fn start_line(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[0..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_start_line(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[0..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    /// Verifies, with the given options, that a buffer of bytes
+    /// contains a `References` and returns it.
+    /// Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `root_as_references_unchecked`.
+    #[inline]
+    pub fn root_as_references_with_opts<'b, 'o>(
+        opts: &'o ::flatbuffers::VerifierOptions,
+        buf: &'b [u8],
+    ) -> Result<References<'b>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::root_with_opts::<References<'b>>(opts, buf)
     }
-  }
 
-  pub fn start_col(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[4..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_start_col(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[4..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    /// Verifies, with the given verifier options, that a buffer of
+    /// bytes contains a size prefixed `References` and returns
+    /// it. Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `root_as_references_unchecked`.
+    #[inline]
+    pub fn size_prefixed_root_as_references_with_opts<'b, 'o>(
+        opts: &'o ::flatbuffers::VerifierOptions,
+        buf: &'b [u8],
+    ) -> Result<References<'b>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::size_prefixed_root_with_opts::<References<'b>>(opts, buf)
     }
-  }
 
-  pub fn end_line(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[8..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_end_line(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[8..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    /// Assumes, without verification, that a buffer of bytes contains a References and returns it.
+    /// # Safety
+    /// Callers must trust the given bytes do indeed contain a valid `References`.
+    #[inline]
+    pub unsafe fn root_as_references_unchecked(buf: &[u8]) -> References<'_> {
+        unsafe { ::flatbuffers::root_unchecked::<References>(buf) }
     }
-  }
 
-  pub fn end_col(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[12..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_end_col(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[12..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    /// Assumes, without verification, that a buffer of bytes contains a size prefixed References and returns it.
+    /// # Safety
+    /// Callers must trust the given bytes do indeed contain a valid size prefixed `References`.
+    #[inline]
+    pub unsafe fn size_prefixed_root_as_references_unchecked(buf: &[u8]) -> References<'_> {
+        unsafe { ::flatbuffers::size_prefixed_root_unchecked::<References>(buf) }
     }
-  }
 
-  pub fn start(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[16..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_start(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[16..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    #[inline]
+    pub fn finish_references_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(
+        fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        root: ::flatbuffers::WIPOffset<References<'a>>
+    ) {
+        fbb.finish(root, None);
     }
-  }
 
-  pub fn end(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[20..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_end(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[20..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    #[inline]
+    pub fn finish_size_prefixed_references_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(
+        fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        root: ::flatbuffers::WIPOffset<References<'a>>
+    ) {
+        fbb.finish_size_prefixed(root, None);
     }
-  }
-
-}
-
-pub enum ReferenceOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct Reference<'a> {
-  pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for Reference<'a> {
-  type Inner = Reference<'a>;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
-  }
-}
-
-impl<'a> Reference<'a> {
-  pub const VT_NAME: ::flatbuffers::VOffsetT = 4;
-  pub const VT_KIND: ::flatbuffers::VOffsetT = 6;
-  pub const VT_PLACE: ::flatbuffers::VOffsetT = 8;
-  pub const VT_CONFIDENCE: ::flatbuffers::VOffsetT = 10;
-  pub const VT_CONTEXT: ::flatbuffers::VOffsetT = 12;
-  pub const VT_CONTAINER: ::flatbuffers::VOffsetT = 14;
-  pub const VT_CALL_FORM: ::flatbuffers::VOffsetT = 16;
-  pub const VT_RECEIVER_LINE: ::flatbuffers::VOffsetT = 18;
-  pub const VT_RECEIVER_COL: ::flatbuffers::VOffsetT = 20;
-
-  #[inline]
-  pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-    Reference { _tab: table }
-  }
-  #[allow(unused_mut)]
-  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
-    _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-    args: &'args ReferenceArgs<'args>
-  ) -> ::flatbuffers::WIPOffset<Reference<'bldr>> {
-    let mut builder = ReferenceBuilder::new(_fbb);
-    builder.add_receiver_col(args.receiver_col);
-    builder.add_receiver_line(args.receiver_line);
-    if let Some(x) = args.container { builder.add_container(x); }
-    if let Some(x) = args.context { builder.add_context(x); }
-    if let Some(x) = args.place { builder.add_place(x); }
-    if let Some(x) = args.name { builder.add_name(x); }
-    builder.add_call_form(args.call_form);
-    builder.add_confidence(args.confidence);
-    builder.add_kind(args.kind);
-    builder.finish()
-  }
-
-
-  #[inline]
-  pub fn name(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Reference::VT_NAME, None)}
-  }
-  #[inline]
-  pub fn kind(&self) -> u8 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u8>(Reference::VT_KIND, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn place(&self) -> Option<&'a Place> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<Place>(Reference::VT_PLACE, None)}
-  }
-  #[inline]
-  pub fn confidence(&self) -> u8 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u8>(Reference::VT_CONFIDENCE, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn context(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Reference::VT_CONTEXT, None)}
-  }
-  #[inline]
-  pub fn container(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Reference::VT_CONTAINER, None)}
-  }
-  #[inline]
-  pub fn call_form(&self) -> u8 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u8>(Reference::VT_CALL_FORM, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn receiver_line(&self) -> u32 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u32>(Reference::VT_RECEIVER_LINE, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn receiver_col(&self) -> u32 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u32>(Reference::VT_RECEIVER_COL, Some(0)).unwrap()}
-  }
-}
-
-impl ::flatbuffers::Verifiable for Reference<'_> {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.visit_table(pos)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
-     .visit_field::<u8>("kind", Self::VT_KIND, false)?
-     .visit_field::<Place>("place", Self::VT_PLACE, false)?
-     .visit_field::<u8>("confidence", Self::VT_CONFIDENCE, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("context", Self::VT_CONTEXT, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("container", Self::VT_CONTAINER, false)?
-     .visit_field::<u8>("call_form", Self::VT_CALL_FORM, false)?
-     .visit_field::<u32>("receiver_line", Self::VT_RECEIVER_LINE, false)?
-     .visit_field::<u32>("receiver_col", Self::VT_RECEIVER_COL, false)?
-     .finish();
-    Ok(())
-  }
-}
-pub struct ReferenceArgs<'a> {
-    pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub kind: u8,
-    pub place: Option<&'a Place>,
-    pub confidence: u8,
-    pub context: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub container: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub call_form: u8,
-    pub receiver_line: u32,
-    pub receiver_col: u32,
-}
-impl<'a> Default for ReferenceArgs<'a> {
-  #[inline]
-  fn default() -> Self {
-    ReferenceArgs {
-      name: None,
-      kind: 0,
-      place: None,
-      confidence: 0,
-      context: None,
-      container: None,
-      call_form: 0,
-      receiver_line: 0,
-      receiver_col: 0,
-    }
-  }
-}
-
-pub struct ReferenceBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-  fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-  start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> ReferenceBuilder<'a, 'b, A> {
-  #[inline]
-  pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Reference::VT_NAME, name);
-  }
-  #[inline]
-  pub fn add_kind(&mut self, kind: u8) {
-    self.fbb_.push_slot::<u8>(Reference::VT_KIND, kind, 0);
-  }
-  #[inline]
-  pub fn add_place(&mut self, place: &Place) {
-    self.fbb_.push_slot_always::<&Place>(Reference::VT_PLACE, place);
-  }
-  #[inline]
-  pub fn add_confidence(&mut self, confidence: u8) {
-    self.fbb_.push_slot::<u8>(Reference::VT_CONFIDENCE, confidence, 0);
-  }
-  #[inline]
-  pub fn add_context(&mut self, context: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Reference::VT_CONTEXT, context);
-  }
-  #[inline]
-  pub fn add_container(&mut self, container: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Reference::VT_CONTAINER, container);
-  }
-  #[inline]
-  pub fn add_call_form(&mut self, call_form: u8) {
-    self.fbb_.push_slot::<u8>(Reference::VT_CALL_FORM, call_form, 0);
-  }
-  #[inline]
-  pub fn add_receiver_line(&mut self, receiver_line: u32) {
-    self.fbb_.push_slot::<u32>(Reference::VT_RECEIVER_LINE, receiver_line, 0);
-  }
-  #[inline]
-  pub fn add_receiver_col(&mut self, receiver_col: u32) {
-    self.fbb_.push_slot::<u32>(Reference::VT_RECEIVER_COL, receiver_col, 0);
-  }
-  #[inline]
-  pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> ReferenceBuilder<'a, 'b, A> {
-    let start = _fbb.start_table();
-    ReferenceBuilder {
-      fbb_: _fbb,
-      start_: start,
-    }
-  }
-  #[inline]
-  pub fn finish(self) -> ::flatbuffers::WIPOffset<Reference<'a>> {
-    let o = self.fbb_.end_table(self.start_);
-    ::flatbuffers::WIPOffset::new(o.value())
-  }
-}
-
-impl ::core::fmt::Debug for Reference<'_> {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-    let mut ds = f.debug_struct("Reference");
-      ds.field("name", &self.name());
-      ds.field("kind", &self.kind());
-      ds.field("place", &self.place());
-      ds.field("confidence", &self.confidence());
-      ds.field("context", &self.context());
-      ds.field("container", &self.container());
-      ds.field("call_form", &self.call_form());
-      ds.field("receiver_line", &self.receiver_line());
-      ds.field("receiver_col", &self.receiver_col());
-      ds.finish()
-  }
-}
-pub enum FileReferencesOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct FileReferences<'a> {
-  pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for FileReferences<'a> {
-  type Inner = FileReferences<'a>;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
-  }
-}
-
-impl<'a> FileReferences<'a> {
-  pub const VT_ID: ::flatbuffers::VOffsetT = 4;
-  pub const VT_HASH: ::flatbuffers::VOffsetT = 6;
-  pub const VT_REFERENCES: ::flatbuffers::VOffsetT = 8;
-
-  #[inline]
-  pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-    FileReferences { _tab: table }
-  }
-  #[allow(unused_mut)]
-  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
-    _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-    args: &'args FileReferencesArgs<'args>
-  ) -> ::flatbuffers::WIPOffset<FileReferences<'bldr>> {
-    let mut builder = FileReferencesBuilder::new(_fbb);
-    builder.add_id(args.id);
-    if let Some(x) = args.references { builder.add_references(x); }
-    if let Some(x) = args.hash { builder.add_hash(x); }
-    builder.finish()
-  }
-
-
-  #[inline]
-  pub fn id(&self) -> u64 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u64>(FileReferences::VT_ID, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn key_compare_less_than(&self, o: &FileReferences) -> bool {
-    self.id() < o.id()
-  }
-
-  #[inline]
-  pub fn key_compare_with_value(&self, val: u64) -> ::core::cmp::Ordering {
-    let key = self.id();
-    key.cmp(&val)
-  }
-  #[inline]
-  pub fn hash(&self) -> Option<::flatbuffers::Vector<'a, u8>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u8>>>(FileReferences::VT_HASH, None)}
-  }
-  #[inline]
-  pub fn references(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Reference<'a>>>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Reference>>>>(FileReferences::VT_REFERENCES, None)}
-  }
-}
-
-impl ::flatbuffers::Verifiable for FileReferences<'_> {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.visit_table(pos)?
-     .visit_field::<u64>("id", Self::VT_ID, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u8>>>("hash", Self::VT_HASH, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<Reference>>>>("references", Self::VT_REFERENCES, false)?
-     .finish();
-    Ok(())
-  }
-}
-pub struct FileReferencesArgs<'a> {
-    pub id: u64,
-    pub hash: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u8>>>,
-    pub references: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<Reference<'a>>>>>,
-}
-impl<'a> Default for FileReferencesArgs<'a> {
-  #[inline]
-  fn default() -> Self {
-    FileReferencesArgs {
-      id: 0,
-      hash: None,
-      references: None,
-    }
-  }
-}
-
-pub struct FileReferencesBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-  fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-  start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> FileReferencesBuilder<'a, 'b, A> {
-  #[inline]
-  pub fn add_id(&mut self, id: u64) {
-    self.fbb_.push_slot::<u64>(FileReferences::VT_ID, id, 0);
-  }
-  #[inline]
-  pub fn add_hash(&mut self, hash: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u8>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(FileReferences::VT_HASH, hash);
-  }
-  #[inline]
-  pub fn add_references(&mut self, references: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<Reference<'b >>>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(FileReferences::VT_REFERENCES, references);
-  }
-  #[inline]
-  pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> FileReferencesBuilder<'a, 'b, A> {
-    let start = _fbb.start_table();
-    FileReferencesBuilder {
-      fbb_: _fbb,
-      start_: start,
-    }
-  }
-  #[inline]
-  pub fn finish(self) -> ::flatbuffers::WIPOffset<FileReferences<'a>> {
-    let o = self.fbb_.end_table(self.start_);
-    ::flatbuffers::WIPOffset::new(o.value())
-  }
-}
-
-impl ::core::fmt::Debug for FileReferences<'_> {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-    let mut ds = f.debug_struct("FileReferences");
-      ds.field("id", &self.id());
-      ds.field("hash", &self.hash());
-      ds.field("references", &self.references());
-      ds.finish()
-  }
-}
-pub enum ReferencesOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct References<'a> {
-  pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for References<'a> {
-  type Inner = References<'a>;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
-  }
-}
-
-impl<'a> References<'a> {
-  pub const VT_VERSION: ::flatbuffers::VOffsetT = 4;
-  pub const VT_BUILT_BY: ::flatbuffers::VOffsetT = 6;
-  pub const VT_FILES: ::flatbuffers::VOffsetT = 8;
-
-  #[inline]
-  pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-    References { _tab: table }
-  }
-  #[allow(unused_mut)]
-  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
-    _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-    args: &'args ReferencesArgs<'args>
-  ) -> ::flatbuffers::WIPOffset<References<'bldr>> {
-    let mut builder = ReferencesBuilder::new(_fbb);
-    if let Some(x) = args.files { builder.add_files(x); }
-    if let Some(x) = args.built_by { builder.add_built_by(x); }
-    builder.add_version(args.version);
-    builder.finish()
-  }
-
-
-  #[inline]
-  pub fn version(&self) -> u32 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u32>(References::VT_VERSION, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn built_by(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(References::VT_BUILT_BY, None)}
-  }
-  #[inline]
-  pub fn files(&self) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<FileReferences<'a>>>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<FileReferences>>>>(References::VT_FILES, None)}
-  }
-}
-
-impl ::flatbuffers::Verifiable for References<'_> {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.visit_table(pos)?
-     .visit_field::<u32>("version", Self::VT_VERSION, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("built_by", Self::VT_BUILT_BY, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<FileReferences>>>>("files", Self::VT_FILES, false)?
-     .finish();
-    Ok(())
-  }
-}
-pub struct ReferencesArgs<'a> {
-    pub version: u32,
-    pub built_by: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub files: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<FileReferences<'a>>>>>,
-}
-impl<'a> Default for ReferencesArgs<'a> {
-  #[inline]
-  fn default() -> Self {
-    ReferencesArgs {
-      version: 0,
-      built_by: None,
-      files: None,
-    }
-  }
-}
-
-pub struct ReferencesBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-  fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-  start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> ReferencesBuilder<'a, 'b, A> {
-  #[inline]
-  pub fn add_version(&mut self, version: u32) {
-    self.fbb_.push_slot::<u32>(References::VT_VERSION, version, 0);
-  }
-  #[inline]
-  pub fn add_built_by(&mut self, built_by: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(References::VT_BUILT_BY, built_by);
-  }
-  #[inline]
-  pub fn add_files(&mut self, files: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , ::flatbuffers::ForwardsUOffset<FileReferences<'b >>>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(References::VT_FILES, files);
-  }
-  #[inline]
-  pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> ReferencesBuilder<'a, 'b, A> {
-    let start = _fbb.start_table();
-    ReferencesBuilder {
-      fbb_: _fbb,
-      start_: start,
-    }
-  }
-  #[inline]
-  pub fn finish(self) -> ::flatbuffers::WIPOffset<References<'a>> {
-    let o = self.fbb_.end_table(self.start_);
-    ::flatbuffers::WIPOffset::new(o.value())
-  }
-}
-
-impl ::core::fmt::Debug for References<'_> {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-    let mut ds = f.debug_struct("References");
-      ds.field("version", &self.version());
-      ds.field("built_by", &self.built_by());
-      ds.field("files", &self.files());
-      ds.finish()
-  }
-}
-#[inline]
-/// Verifies that a buffer of bytes contains a `References`
-/// and returns it.
-/// Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `root_as_references_unchecked`.
-pub fn root_as_references(buf: &[u8]) -> Result<References<'_>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::root::<References>(buf)
-}
-#[inline]
-/// Verifies that a buffer of bytes contains a size prefixed
-/// `References` and returns it.
-/// Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `size_prefixed_root_as_references_unchecked`.
-pub fn size_prefixed_root_as_references(buf: &[u8]) -> Result<References<'_>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::size_prefixed_root::<References>(buf)
-}
-#[inline]
-/// Verifies, with the given options, that a buffer of bytes
-/// contains a `References` and returns it.
-/// Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `root_as_references_unchecked`.
-pub fn root_as_references_with_opts<'b, 'o>(
-  opts: &'o ::flatbuffers::VerifierOptions,
-  buf: &'b [u8],
-) -> Result<References<'b>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::root_with_opts::<References<'b>>(opts, buf)
-}
-#[inline]
-/// Verifies, with the given verifier options, that a buffer of
-/// bytes contains a size prefixed `References` and returns
-/// it. Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `root_as_references_unchecked`.
-pub fn size_prefixed_root_as_references_with_opts<'b, 'o>(
-  opts: &'o ::flatbuffers::VerifierOptions,
-  buf: &'b [u8],
-) -> Result<References<'b>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::size_prefixed_root_with_opts::<References<'b>>(opts, buf)
-}
-#[inline]
-/// Assumes, without verification, that a buffer of bytes contains a References and returns it.
-/// # Safety
-/// Callers must trust the given bytes do indeed contain a valid `References`.
-pub unsafe fn root_as_references_unchecked(buf: &[u8]) -> References<'_> {
-  unsafe { ::flatbuffers::root_unchecked::<References>(buf) }
-}
-#[inline]
-/// Assumes, without verification, that a buffer of bytes contains a size prefixed References and returns it.
-/// # Safety
-/// Callers must trust the given bytes do indeed contain a valid size prefixed `References`.
-pub unsafe fn size_prefixed_root_as_references_unchecked(buf: &[u8]) -> References<'_> {
-  unsafe { ::flatbuffers::size_prefixed_root_unchecked::<References>(buf) }
-}
-#[inline]
-pub fn finish_references_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(
-    fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-    root: ::flatbuffers::WIPOffset<References<'a>>) {
-  fbb.finish(root, None);
-}
-
-#[inline]
-pub fn finish_size_prefixed_references_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>, root: ::flatbuffers::WIPOffset<References<'a>>) {
-  fbb.finish_size_prefixed(root, None);
-}
-}  // pub mod refs
-
+} // pub mod refs

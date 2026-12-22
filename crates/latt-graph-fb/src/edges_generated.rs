@@ -2,566 +2,603 @@
 // @generated
 extern crate alloc;
 
-
 #[allow(unused_imports, dead_code)]
 pub mod edges {
+    extern crate alloc;
+
+    // struct Edge, aligned to 4
+    #[repr(transparent)]
+    #[derive(Clone, Copy, PartialEq)]
+    pub struct Edge(pub [u8; 20]);
+
+    impl Default for Edge {
+        fn default() -> Self {
+            Self([0; 20])
+        }
+    }
+
+    impl ::core::fmt::Debug for Edge {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+            f.debug_struct("Edge")
+                .field("from", &self.from())
+                .field("to", &self.to())
+                .field("start", &self.start())
+                .field("end", &self.end())
+                .field("kind", &self.kind())
+                .field("confidence", &self.confidence())
+                .field("pad", &self.pad())
+                .finish()
+        }
+    }
+
+    impl ::flatbuffers::SimpleToVerifyInSlice for Edge {}
+
+    impl<'a> ::flatbuffers::Follow<'a> for Edge {
+        type Inner = &'a Edge;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            unsafe { <&'a Edge>::follow(buf, loc) }
+        }
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for &'a Edge {
+        type Inner = &'a Edge;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            unsafe { ::flatbuffers::follow_cast_ref::<Edge>(buf, loc) }
+        }
+    }
+
+    impl<'b> ::flatbuffers::Push for Edge {
+        type Output = Edge;
+
+        #[inline]
+        unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+            let src = unsafe { ::core::slice::from_raw_parts(self as *const Edge as *const u8, <Self as ::flatbuffers::Push>::size()) };
+            dst.copy_from_slice(src);
+        }
+
+        #[inline]
+        fn alignment() -> ::flatbuffers::PushAlignment {
+            ::flatbuffers::PushAlignment::new(4)
+        }
+    }
+
+    impl<'a> ::flatbuffers::Verifiable for Edge {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.in_buffer::<Self>(pos)
+        }
+    }
+
+    impl<'a> Edge {
+        #[allow(clippy::too_many_arguments)]
+        pub fn new(
+            from: u32,
+            to: u32,
+            start: u32,
+            end: u32,
+            kind: u8,
+            confidence: u8,
+            pad: u16,
+        ) -> Self {
+            let mut s = Self([0; 20]);
+            s.set_from(from);
+            s.set_to(to);
+            s.set_start(start);
+            s.set_end(end);
+            s.set_kind(kind);
+            s.set_confidence(confidence);
+            s.set_pad(pad);
+            s
+        }
+
+        pub fn from(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[0..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_from(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[0..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn to(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[4..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_to(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[4..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn start(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[8..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_start(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[8..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn end(&self) -> u32 {
+            let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[12..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_end(&mut self, x: u32) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[12..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn kind(&self) -> u8 {
+            let mut mem = ::core::mem::MaybeUninit::<<u8 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[16..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u8 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_kind(&mut self, x: u8) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[16..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u8 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn confidence(&self) -> u8 {
+            let mut mem = ::core::mem::MaybeUninit::<<u8 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[17..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u8 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_confidence(&mut self, x: u8) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[17..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u8 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+        pub fn pad(&self) -> u16 {
+            let mut mem = ::core::mem::MaybeUninit::<<u16 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            ::flatbuffers::EndianScalar::from_little_endian(unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    self.0[18..].as_ptr(),
+                    mem.as_mut_ptr() as *mut u8,
+                    ::core::mem::size_of::<<u16 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+                mem.assume_init()
+            })
+        }
+
+        pub fn set_pad(&mut self, x: u16) {
+            let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
+            // Safety:
+            // Created from a valid Table for this object
+            // Which contains a valid value in this slot
+            unsafe {
+                ::core::ptr::copy_nonoverlapping(
+                    &x_le as *const _ as *const u8,
+                    self.0[18..].as_mut_ptr(),
+                    ::core::mem::size_of::<<u16 as ::flatbuffers::EndianScalar>::Scalar>(),
+                );
+            }
+        }
+
+    }
+
+    pub enum EdgesOffset {}
+
+    #[derive(Copy, Clone, PartialEq)]
+    pub struct Edges<'a> {
+        pub _tab: ::flatbuffers::Table<'a>,
+    }
+
+    impl<'a> ::flatbuffers::Follow<'a> for Edges<'a> {
+        type Inner = Edges<'a>;
+
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
+        }
+    }
+
+    impl<'a> Edges<'a> {
+        pub const VT_VERSION: ::flatbuffers::VOffsetT = 4;
+        pub const VT_BUILT_BY: ::flatbuffers::VOffsetT = 6;
+        pub const VT_STAMP: ::flatbuffers::VOffsetT = 8;
+        pub const VT_EDGES: ::flatbuffers::VOffsetT = 10;
+        pub const VT_OUT_OFFSETS: ::flatbuffers::VOffsetT = 12;
+        pub const VT_INCOMING: ::flatbuffers::VOffsetT = 14;
+        pub const VT_IN_OFFSETS: ::flatbuffers::VOffsetT = 16;
+
+        #[inline]
+        pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+            Edges { _tab: table }
+        }
+
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
+            _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+            args: &'args EdgesArgs<'args>
+        ) -> ::flatbuffers::WIPOffset<Edges<'bldr>> {
+            let mut builder = EdgesBuilder::new(_fbb);
+            builder.add_stamp(args.stamp);
+            if let Some(x) = args.in_offsets { builder.add_in_offsets(x); }
+            if let Some(x) = args.incoming { builder.add_incoming(x); }
+            if let Some(x) = args.out_offsets { builder.add_out_offsets(x); }
+            if let Some(x) = args.edges { builder.add_edges(x); }
+            if let Some(x) = args.built_by { builder.add_built_by(x); }
+            builder.add_version(args.version);
+            builder.finish()
+        }
 
 
-// struct Edge, aligned to 4
-#[repr(transparent)]
-#[derive(Clone, Copy, PartialEq)]
-pub struct Edge(pub [u8; 20]);
-impl Default for Edge { 
-  fn default() -> Self { 
-    Self([0; 20])
-  }
-}
-impl ::core::fmt::Debug for Edge {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
-    f.debug_struct("Edge")
-      .field("from", &self.from())
-      .field("to", &self.to())
-      .field("start", &self.start())
-      .field("end", &self.end())
-      .field("kind", &self.kind())
-      .field("confidence", &self.confidence())
-      .field("pad", &self.pad())
-      .finish()
-  }
-}
+        #[inline]
+        pub fn version(&self) -> u32 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u32>(Edges::VT_VERSION, Some(0)).unwrap()}
+        }
 
-impl ::flatbuffers::SimpleToVerifyInSlice for Edge {}
-impl<'a> ::flatbuffers::Follow<'a> for Edge {
-  type Inner = &'a Edge;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    unsafe { <&'a Edge>::follow(buf, loc) }
-  }
-}
-impl<'a> ::flatbuffers::Follow<'a> for &'a Edge {
-  type Inner = &'a Edge;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    unsafe { ::flatbuffers::follow_cast_ref::<Edge>(buf, loc) }
-  }
-}
-impl<'b> ::flatbuffers::Push for Edge {
-    type Output = Edge;
+        #[inline]
+        pub fn built_by(&self) -> Option<&'a str> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Edges::VT_BUILT_BY, None)}
+        }
+
+        #[inline]
+        pub fn stamp(&self) -> u64 {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<u64>(Edges::VT_STAMP, Some(0)).unwrap()}
+        }
+
+        #[inline]
+        pub fn edges(&self) -> Option<::flatbuffers::Vector<'a, Edge>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, Edge>>>(Edges::VT_EDGES, None)}
+        }
+
+        #[inline]
+        pub fn out_offsets(&self) -> Option<::flatbuffers::Vector<'a, u32>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u32>>>(Edges::VT_OUT_OFFSETS, None)}
+        }
+
+        #[inline]
+        pub fn incoming(&self) -> Option<::flatbuffers::Vector<'a, u32>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u32>>>(Edges::VT_INCOMING, None)}
+        }
+
+        #[inline]
+        pub fn in_offsets(&self) -> Option<::flatbuffers::Vector<'a, u32>> {
+            // Safety:
+            // Created from valid Table for this object
+            // which contains a valid value in this slot
+            unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u32>>>(Edges::VT_IN_OFFSETS, None)}
+        }
+    }
+
+    impl ::flatbuffers::Verifiable for Edges<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut ::flatbuffers::Verifier, pos: usize
+        ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+            v.visit_table(pos)?
+                .visit_field::<u32>("version", Self::VT_VERSION, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("built_by", Self::VT_BUILT_BY, false)?
+                .visit_field::<u64>("stamp", Self::VT_STAMP, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, Edge>>>("edges", Self::VT_EDGES, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u32>>>("out_offsets", Self::VT_OUT_OFFSETS, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u32>>>("incoming", Self::VT_INCOMING, false)?
+                .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u32>>>("in_offsets", Self::VT_IN_OFFSETS, false)?
+                .finish();
+            Ok(())
+        }
+    }
+
+    pub struct EdgesArgs<'a> {
+        pub version: u32,
+        pub built_by: Option<::flatbuffers::WIPOffset<&'a str>>,
+        pub stamp: u64,
+        pub edges: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, Edge>>>,
+        pub out_offsets: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u32>>>,
+        pub incoming: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u32>>>,
+        pub in_offsets: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u32>>>,
+    }
+
+    impl<'a> Default for EdgesArgs<'a> {
+        #[inline]
+        fn default() -> Self {
+            EdgesArgs {
+                version: 0,
+                built_by: None,
+                stamp: 0,
+                edges: None,
+                out_offsets: None,
+                incoming: None,
+                in_offsets: None,
+            }
+        }
+    }
+
+    pub struct EdgesBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+        fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+    }
+
+    impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> EdgesBuilder<'a, 'b, A> {
+        #[inline]
+        pub fn add_version(&mut self, version: u32) {
+            self.fbb_.push_slot::<u32>(Edges::VT_VERSION, version, 0);
+        }
+
+        #[inline]
+        pub fn add_built_by(&mut self, built_by: ::flatbuffers::WIPOffset<&'b  str>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Edges::VT_BUILT_BY, built_by);
+        }
+
+        #[inline]
+        pub fn add_stamp(&mut self, stamp: u64) {
+            self.fbb_.push_slot::<u64>(Edges::VT_STAMP, stamp, 0);
+        }
+
+        #[inline]
+        pub fn add_edges(&mut self, edges: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , Edge>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Edges::VT_EDGES, edges);
+        }
+
+        #[inline]
+        pub fn add_out_offsets(&mut self, out_offsets: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u32>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Edges::VT_OUT_OFFSETS, out_offsets);
+        }
+
+        #[inline]
+        pub fn add_incoming(&mut self, incoming: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u32>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Edges::VT_INCOMING, incoming);
+        }
+
+        #[inline]
+        pub fn add_in_offsets(&mut self, in_offsets: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u32>>) {
+            self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Edges::VT_IN_OFFSETS, in_offsets);
+        }
+
+        #[inline]
+        pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> EdgesBuilder<'a, 'b, A> {
+            let start = _fbb.start_table();
+            EdgesBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+
+        #[inline]
+        pub fn finish(self) -> ::flatbuffers::WIPOffset<Edges<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            ::flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl ::core::fmt::Debug for Edges<'_> {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            let mut ds = f.debug_struct("Edges");
+            ds.field("version", &self.version());
+            ds.field("built_by", &self.built_by());
+            ds.field("stamp", &self.stamp());
+            ds.field("edges", &self.edges());
+            ds.field("out_offsets", &self.out_offsets());
+            ds.field("incoming", &self.incoming());
+            ds.field("in_offsets", &self.in_offsets());
+            ds.finish()
+        }
+    }
+
+    /// Verifies that a buffer of bytes contains a `Edges`
+    /// and returns it.
+    /// Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `root_as_edges_unchecked`.
     #[inline]
-    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
-        let src = unsafe { ::core::slice::from_raw_parts(self as *const Edge as *const u8, <Self as ::flatbuffers::Push>::size()) };
-        dst.copy_from_slice(src);
+    pub fn root_as_edges(buf: &[u8]) -> Result<Edges<'_>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::root::<Edges>(buf)
     }
+
+    /// Verifies that a buffer of bytes contains a size prefixed
+    /// `Edges` and returns it.
+    /// Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `size_prefixed_root_as_edges_unchecked`.
     #[inline]
-    fn alignment() -> ::flatbuffers::PushAlignment {
-        ::flatbuffers::PushAlignment::new(4)
+    pub fn size_prefixed_root_as_edges(buf: &[u8]) -> Result<Edges<'_>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::size_prefixed_root::<Edges>(buf)
     }
-}
 
-impl<'a> ::flatbuffers::Verifiable for Edge {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.in_buffer::<Self>(pos)
-  }
-}
-
-impl<'a> Edge {
-  #[allow(clippy::too_many_arguments)]
-  pub fn new(
-    from: u32,
-    to: u32,
-    start: u32,
-    end: u32,
-    kind: u8,
-    confidence: u8,
-    pad: u16,
-  ) -> Self {
-    let mut s = Self([0; 20]);
-    s.set_from(from);
-    s.set_to(to);
-    s.set_start(start);
-    s.set_end(end);
-    s.set_kind(kind);
-    s.set_confidence(confidence);
-    s.set_pad(pad);
-    s
-  }
-
-  pub fn from(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[0..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_from(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[0..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    /// Verifies, with the given options, that a buffer of bytes
+    /// contains a `Edges` and returns it.
+    /// Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `root_as_edges_unchecked`.
+    #[inline]
+    pub fn root_as_edges_with_opts<'b, 'o>(
+        opts: &'o ::flatbuffers::VerifierOptions,
+        buf: &'b [u8],
+    ) -> Result<Edges<'b>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::root_with_opts::<Edges<'b>>(opts, buf)
     }
-  }
 
-  pub fn to(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[4..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_to(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[4..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    /// Verifies, with the given verifier options, that a buffer of
+    /// bytes contains a size prefixed `Edges` and returns
+    /// it. Note that verification is still experimental and may not
+    /// catch every error, or be maximally performant. For the
+    /// previous, unchecked, behavior use
+    /// `root_as_edges_unchecked`.
+    #[inline]
+    pub fn size_prefixed_root_as_edges_with_opts<'b, 'o>(
+        opts: &'o ::flatbuffers::VerifierOptions,
+        buf: &'b [u8],
+    ) -> Result<Edges<'b>, ::flatbuffers::InvalidFlatbuffer> {
+        ::flatbuffers::size_prefixed_root_with_opts::<Edges<'b>>(opts, buf)
     }
-  }
 
-  pub fn start(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[8..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_start(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[8..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    /// Assumes, without verification, that a buffer of bytes contains a Edges and returns it.
+    /// # Safety
+    /// Callers must trust the given bytes do indeed contain a valid `Edges`.
+    #[inline]
+    pub unsafe fn root_as_edges_unchecked(buf: &[u8]) -> Edges<'_> {
+        unsafe { ::flatbuffers::root_unchecked::<Edges>(buf) }
     }
-  }
 
-  pub fn end(&self) -> u32 {
-    let mut mem = ::core::mem::MaybeUninit::<<u32 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[12..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_end(&mut self, x: u32) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[12..].as_mut_ptr(),
-        ::core::mem::size_of::<<u32 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    /// Assumes, without verification, that a buffer of bytes contains a size prefixed Edges and returns it.
+    /// # Safety
+    /// Callers must trust the given bytes do indeed contain a valid size prefixed `Edges`.
+    #[inline]
+    pub unsafe fn size_prefixed_root_as_edges_unchecked(buf: &[u8]) -> Edges<'_> {
+        unsafe { ::flatbuffers::size_prefixed_root_unchecked::<Edges>(buf) }
     }
-  }
 
-  pub fn kind(&self) -> u8 {
-    let mut mem = ::core::mem::MaybeUninit::<<u8 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[16..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u8 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_kind(&mut self, x: u8) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[16..].as_mut_ptr(),
-        ::core::mem::size_of::<<u8 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    #[inline]
+    pub fn finish_edges_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(
+        fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        root: ::flatbuffers::WIPOffset<Edges<'a>>
+    ) {
+        fbb.finish(root, None);
     }
-  }
 
-  pub fn confidence(&self) -> u8 {
-    let mut mem = ::core::mem::MaybeUninit::<<u8 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[17..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u8 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_confidence(&mut self, x: u8) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[17..].as_mut_ptr(),
-        ::core::mem::size_of::<<u8 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
+    #[inline]
+    pub fn finish_size_prefixed_edges_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(
+        fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+        root: ::flatbuffers::WIPOffset<Edges<'a>>
+    ) {
+        fbb.finish_size_prefixed(root, None);
     }
-  }
-
-  pub fn pad(&self) -> u16 {
-    let mut mem = ::core::mem::MaybeUninit::<<u16 as ::flatbuffers::EndianScalar>::Scalar>::uninit();
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    ::flatbuffers::EndianScalar::from_little_endian(unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        self.0[18..].as_ptr(),
-        mem.as_mut_ptr() as *mut u8,
-        ::core::mem::size_of::<<u16 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-      mem.assume_init()
-    })
-  }
-
-  pub fn set_pad(&mut self, x: u16) {
-    let x_le = ::flatbuffers::EndianScalar::to_little_endian(x);
-    // Safety:
-    // Created from a valid Table for this object
-    // Which contains a valid value in this slot
-    unsafe {
-      ::core::ptr::copy_nonoverlapping(
-        &x_le as *const _ as *const u8,
-        self.0[18..].as_mut_ptr(),
-        ::core::mem::size_of::<<u16 as ::flatbuffers::EndianScalar>::Scalar>(),
-      );
-    }
-  }
-
-}
-
-pub enum EdgesOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct Edges<'a> {
-  pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for Edges<'a> {
-  type Inner = Edges<'a>;
-  #[inline]
-  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-    Self { _tab: unsafe { ::flatbuffers::Table::new(buf, loc) } }
-  }
-}
-
-impl<'a> Edges<'a> {
-  pub const VT_VERSION: ::flatbuffers::VOffsetT = 4;
-  pub const VT_BUILT_BY: ::flatbuffers::VOffsetT = 6;
-  pub const VT_STAMP: ::flatbuffers::VOffsetT = 8;
-  pub const VT_EDGES: ::flatbuffers::VOffsetT = 10;
-  pub const VT_OUT_OFFSETS: ::flatbuffers::VOffsetT = 12;
-  pub const VT_INCOMING: ::flatbuffers::VOffsetT = 14;
-  pub const VT_IN_OFFSETS: ::flatbuffers::VOffsetT = 16;
-
-  #[inline]
-  pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-    Edges { _tab: table }
-  }
-  #[allow(unused_mut)]
-  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: ::flatbuffers::Allocator + 'bldr>(
-    _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-    args: &'args EdgesArgs<'args>
-  ) -> ::flatbuffers::WIPOffset<Edges<'bldr>> {
-    let mut builder = EdgesBuilder::new(_fbb);
-    builder.add_stamp(args.stamp);
-    if let Some(x) = args.in_offsets { builder.add_in_offsets(x); }
-    if let Some(x) = args.incoming { builder.add_incoming(x); }
-    if let Some(x) = args.out_offsets { builder.add_out_offsets(x); }
-    if let Some(x) = args.edges { builder.add_edges(x); }
-    if let Some(x) = args.built_by { builder.add_built_by(x); }
-    builder.add_version(args.version);
-    builder.finish()
-  }
-
-
-  #[inline]
-  pub fn version(&self) -> u32 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u32>(Edges::VT_VERSION, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn built_by(&self) -> Option<&'a str> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(Edges::VT_BUILT_BY, None)}
-  }
-  #[inline]
-  pub fn stamp(&self) -> u64 {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<u64>(Edges::VT_STAMP, Some(0)).unwrap()}
-  }
-  #[inline]
-  pub fn edges(&self) -> Option<::flatbuffers::Vector<'a, Edge>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, Edge>>>(Edges::VT_EDGES, None)}
-  }
-  #[inline]
-  pub fn out_offsets(&self) -> Option<::flatbuffers::Vector<'a, u32>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u32>>>(Edges::VT_OUT_OFFSETS, None)}
-  }
-  #[inline]
-  pub fn incoming(&self) -> Option<::flatbuffers::Vector<'a, u32>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u32>>>(Edges::VT_INCOMING, None)}
-  }
-  #[inline]
-  pub fn in_offsets(&self) -> Option<::flatbuffers::Vector<'a, u32>> {
-    // Safety:
-    // Created from valid Table for this object
-    // which contains a valid value in this slot
-    unsafe { self._tab.get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, u32>>>(Edges::VT_IN_OFFSETS, None)}
-  }
-}
-
-impl ::flatbuffers::Verifiable for Edges<'_> {
-  #[inline]
-  fn run_verifier(
-    v: &mut ::flatbuffers::Verifier, pos: usize
-  ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-    v.visit_table(pos)?
-     .visit_field::<u32>("version", Self::VT_VERSION, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("built_by", Self::VT_BUILT_BY, false)?
-     .visit_field::<u64>("stamp", Self::VT_STAMP, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, Edge>>>("edges", Self::VT_EDGES, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u32>>>("out_offsets", Self::VT_OUT_OFFSETS, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u32>>>("incoming", Self::VT_INCOMING, false)?
-     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, u32>>>("in_offsets", Self::VT_IN_OFFSETS, false)?
-     .finish();
-    Ok(())
-  }
-}
-pub struct EdgesArgs<'a> {
-    pub version: u32,
-    pub built_by: Option<::flatbuffers::WIPOffset<&'a str>>,
-    pub stamp: u64,
-    pub edges: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, Edge>>>,
-    pub out_offsets: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u32>>>,
-    pub incoming: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u32>>>,
-    pub in_offsets: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, u32>>>,
-}
-impl<'a> Default for EdgesArgs<'a> {
-  #[inline]
-  fn default() -> Self {
-    EdgesArgs {
-      version: 0,
-      built_by: None,
-      stamp: 0,
-      edges: None,
-      out_offsets: None,
-      incoming: None,
-      in_offsets: None,
-    }
-  }
-}
-
-pub struct EdgesBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-  fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-  start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> EdgesBuilder<'a, 'b, A> {
-  #[inline]
-  pub fn add_version(&mut self, version: u32) {
-    self.fbb_.push_slot::<u32>(Edges::VT_VERSION, version, 0);
-  }
-  #[inline]
-  pub fn add_built_by(&mut self, built_by: ::flatbuffers::WIPOffset<&'b  str>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Edges::VT_BUILT_BY, built_by);
-  }
-  #[inline]
-  pub fn add_stamp(&mut self, stamp: u64) {
-    self.fbb_.push_slot::<u64>(Edges::VT_STAMP, stamp, 0);
-  }
-  #[inline]
-  pub fn add_edges(&mut self, edges: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , Edge>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Edges::VT_EDGES, edges);
-  }
-  #[inline]
-  pub fn add_out_offsets(&mut self, out_offsets: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u32>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Edges::VT_OUT_OFFSETS, out_offsets);
-  }
-  #[inline]
-  pub fn add_incoming(&mut self, incoming: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u32>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Edges::VT_INCOMING, incoming);
-  }
-  #[inline]
-  pub fn add_in_offsets(&mut self, in_offsets: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b , u32>>) {
-    self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(Edges::VT_IN_OFFSETS, in_offsets);
-  }
-  #[inline]
-  pub fn new(_fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>) -> EdgesBuilder<'a, 'b, A> {
-    let start = _fbb.start_table();
-    EdgesBuilder {
-      fbb_: _fbb,
-      start_: start,
-    }
-  }
-  #[inline]
-  pub fn finish(self) -> ::flatbuffers::WIPOffset<Edges<'a>> {
-    let o = self.fbb_.end_table(self.start_);
-    ::flatbuffers::WIPOffset::new(o.value())
-  }
-}
-
-impl ::core::fmt::Debug for Edges<'_> {
-  fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-    let mut ds = f.debug_struct("Edges");
-      ds.field("version", &self.version());
-      ds.field("built_by", &self.built_by());
-      ds.field("stamp", &self.stamp());
-      ds.field("edges", &self.edges());
-      ds.field("out_offsets", &self.out_offsets());
-      ds.field("incoming", &self.incoming());
-      ds.field("in_offsets", &self.in_offsets());
-      ds.finish()
-  }
-}
-#[inline]
-/// Verifies that a buffer of bytes contains a `Edges`
-/// and returns it.
-/// Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `root_as_edges_unchecked`.
-pub fn root_as_edges(buf: &[u8]) -> Result<Edges<'_>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::root::<Edges>(buf)
-}
-#[inline]
-/// Verifies that a buffer of bytes contains a size prefixed
-/// `Edges` and returns it.
-/// Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `size_prefixed_root_as_edges_unchecked`.
-pub fn size_prefixed_root_as_edges(buf: &[u8]) -> Result<Edges<'_>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::size_prefixed_root::<Edges>(buf)
-}
-#[inline]
-/// Verifies, with the given options, that a buffer of bytes
-/// contains a `Edges` and returns it.
-/// Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `root_as_edges_unchecked`.
-pub fn root_as_edges_with_opts<'b, 'o>(
-  opts: &'o ::flatbuffers::VerifierOptions,
-  buf: &'b [u8],
-) -> Result<Edges<'b>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::root_with_opts::<Edges<'b>>(opts, buf)
-}
-#[inline]
-/// Verifies, with the given verifier options, that a buffer of
-/// bytes contains a size prefixed `Edges` and returns
-/// it. Note that verification is still experimental and may not
-/// catch every error, or be maximally performant. For the
-/// previous, unchecked, behavior use
-/// `root_as_edges_unchecked`.
-pub fn size_prefixed_root_as_edges_with_opts<'b, 'o>(
-  opts: &'o ::flatbuffers::VerifierOptions,
-  buf: &'b [u8],
-) -> Result<Edges<'b>, ::flatbuffers::InvalidFlatbuffer> {
-  ::flatbuffers::size_prefixed_root_with_opts::<Edges<'b>>(opts, buf)
-}
-#[inline]
-/// Assumes, without verification, that a buffer of bytes contains a Edges and returns it.
-/// # Safety
-/// Callers must trust the given bytes do indeed contain a valid `Edges`.
-pub unsafe fn root_as_edges_unchecked(buf: &[u8]) -> Edges<'_> {
-  unsafe { ::flatbuffers::root_unchecked::<Edges>(buf) }
-}
-#[inline]
-/// Assumes, without verification, that a buffer of bytes contains a size prefixed Edges and returns it.
-/// # Safety
-/// Callers must trust the given bytes do indeed contain a valid size prefixed `Edges`.
-pub unsafe fn size_prefixed_root_as_edges_unchecked(buf: &[u8]) -> Edges<'_> {
-  unsafe { ::flatbuffers::size_prefixed_root_unchecked::<Edges>(buf) }
-}
-#[inline]
-pub fn finish_edges_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(
-    fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-    root: ::flatbuffers::WIPOffset<Edges<'a>>) {
-  fbb.finish(root, None);
-}
-
-#[inline]
-pub fn finish_size_prefixed_edges_buffer<'a, 'b, A: ::flatbuffers::Allocator + 'a>(fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>, root: ::flatbuffers::WIPOffset<Edges<'a>>) {
-  fbb.finish_size_prefixed(root, None);
-}
-}  // pub mod edges
-
+} // pub mod edges

@@ -3,7 +3,7 @@
 # building needs no flatc. With --check, fail if what is kept differs from the schema.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-wanted=25.12.19
+wanted=26.12.11
 found=$(flatc --version | awk '{print $3}')
 [ "$found" = "$wanted" ] || { echo "flatc $wanted is needed, found $found" >&2; exit 1; }
 out=$(mktemp -d)
