@@ -6,6 +6,8 @@ All notable changes to Mimir are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-22
+
 ### Changed
 
 - Every dependency is on its newest version. The versions of the language servers this is tested with are now
