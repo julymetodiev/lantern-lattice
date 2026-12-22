@@ -29,6 +29,7 @@ On macOS and Linux:
 | C | Supported | `clangd-indexer` and `clangd` |
 | C++ | Supported | `clangd-indexer` and `clangd` |
 | Java | Next | |
+| C# | Planned, see the [proposed contract](docs/CSHARP.md) | |
 
 <p align="center">
   <a href="https://lanternlattice.com/"><img src="docs/images/graph.jpg" alt="Lantern Lattice's own code as a graph: symbols grouped by crate and file, joined by calls and uses"></a>
