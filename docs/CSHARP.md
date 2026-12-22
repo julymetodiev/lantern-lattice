@@ -9,7 +9,7 @@ This change supplies a fixture and protocol probe. It does not enable C# in `lat
 |---|---|---|
 | `latt-parse-csharp` | Domain | Extract declarations and reference sites through tree-sitter |
 | `latt-resolve-lsp` | Adapter | Run the separately installed Roslyn server and request definitions |
-| `latt-resolve` | Rules | Match compiler targets to graph symbols without name guesses |
+| `latt-resolve` | Rules and port | Carry each target's column in `Target`, and match compiler targets to graph symbols by it, without name guesses |
 | `commands/daemon.rs` | Composition | Register the parser and semantic source |
 
 The Rust engine, graph, CLI, and MCP API remain in place.
@@ -69,7 +69,7 @@ Unchanged target trees retain the frozen-semantic fast path.
 With that patch, the same probe passes **84/84**, and edited answers equal the clean restart.
 All 16 Roslyn regression cases fail without the fix and pass with it. The 72-test definition suite also passes.
 The regression explicitly enables partial semantics, which production enables but test workspaces disable by default.
-The fix remains a draft, not a released package. These results do not establish complete incremental graph correctness.
+On December 22, 2026 the fix was open for review and not merged, and no released package had it. These results do not establish complete incremental graph correctness.
 
 These measurements concern LSP definition locations. They do not measure Lantern Lattice graph accuracy, latency, or memory.
 The server advertises call hierarchy support, but the probe does not measure it.
@@ -87,6 +87,7 @@ Document the MSBuild execution boundary in `SECURITY.md` when the runtime adapte
 
 With the measured unpatched package, use a fresh semantic pass after an edit and request all C# sites again.
 A fixed server can remain alive across the edits in the probe. Broader graph equivalence still needs the acceptance checks below.
+Incremental answers wait for a released server that fixes [Roslyn issue #86331](https://github.com/dotnet/roslyn/issues/86331).
 Do not reuse persistent C# answers until edit/restart equivalence holds.
 C# namespaces, partial types, and overload sets cross file boundaries without Python-style file imports.
 The import-based invalidation strategy is insufficient for this language.
@@ -99,6 +100,8 @@ The implementation must report this limit. A project-initialization event alone 
 
 Keep each declaration's complete source span and exact name position.
 Preserve target columns through LSP conversion and graph lookup. A line and a name cannot distinguish same-line overloads.
+The port does not carry them yet: `Target` in `latt-resolve` holds a path, a line and a name, and its lookups use those.
+The runtime adapter adds the column to `Target`, to the lookups for C#, and to the saved answers of `latt-resolve-lsp`, whose format then gets a new version.
 Never substitute the next method with the same name when an exact target is absent.
 An unresolved target remains unresolved, such as targets in external metadata or absent generated files.
 
@@ -110,7 +113,7 @@ An unresolved target remains unresolved, such as targets in external metadata or
 | Several callable declarations | Possible uses, never an arbitrary exact call |
 | A delegate variable or unresolved dynamic member | No guessed call edge |
 | Field, constant, or type | The corresponding data-use edge |
-| Property | A declared property use, without a claim about accessor calls |
+| Property | `UsesField` to the property, without a claim about accessor calls |
 | `nameof` | No runtime call or method-value edge |
 
 No syntax-only C# call fallback is proposed. Overloads, local shadowing, extension methods, and dynamic dispatch make name matching unsafe.
